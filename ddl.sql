@@ -1,0 +1,138 @@
+CREATE TABLE Role (
+    role_id     SERIAL          PRIMARY KEY,
+    role_name   VARCHAR(50)     NOT NULL UNIQUE DEFAULT 'citizen'
+                    CHECK (role_name IN ('citizen', 'stakeholder', 'admin', 'technician'))
+);
+
+CREATE TABLE Location (
+    location_id SERIAL          PRIMARY KEY,
+    latitude    DECIMAL(9, 6)   NOT NULL,
+    longitude   DECIMAL(9, 6)   NOT NULL,
+    district    VARCHAR(100)
+);
+
+CREATE TABLE Users (
+    user_id     SERIAL          PRIMARY KEY,
+    f_name      VARCHAR(100)    NOT NULL,
+    l_name      VARCHAR(100)    NOT NULL,
+    email       VARCHAR(255)    NOT NULL UNIQUE,
+    phone       VARCHAR(20),
+    password    VARCHAR(255)    NOT NULL,
+    role_id     INT             NOT NULL
+                    REFERENCES Role(role_id)
+                    ON DELETE SET NULL,
+    location_id INT
+                    REFERENCES Location(location_id)
+                    ON DELETE SET NULL
+);
+
+CREATE TABLE InfrastructureUnit (
+    infr_id     SERIAL          PRIMARY KEY,
+    type        VARCHAR(100)    NOT NULL
+);
+
+CREATE TABLE EmergencyUnit (
+    unit_id     SERIAL          PRIMARY KEY,
+    name        VARCHAR(100)    NOT NULL,
+    type        VARCHAR(100)    NOT NULL,
+    status      VARCHAR(50)     NOT NULL DEFAULT 'available'
+                    CHECK (status IN ('available', 'dispatched', 'offline'))
+);
+
+CREATE TABLE Incident (
+    incident_id SERIAL          PRIMARY KEY,
+    type        VARCHAR(100)    NOT NULL,
+    status      VARCHAR(50)     NOT NULL DEFAULT 'open'
+                    CHECK (status IN ('open', 'in_progress', 'resolved')),
+    created_at  TIMESTAMP       NOT NULL DEFAULT NOW(),
+    resolved_at TIMESTAMP,
+    reported_by INT             NOT NULL
+                    REFERENCES Users(user_id)
+                    ON DELETE SET NULL,
+    location_id INT             NOT NULL
+                    REFERENCES Location(location_id)
+                    ON DELETE CASCADE,
+    infr_id     INT
+                    REFERENCES InfrastructureUnit(infr_id)
+                    ON DELETE CASCADE,
+    unit_id     INT
+                    REFERENCES EmergencyUnit(unit_id)
+                    ON DELETE SET NULL
+);
+
+CREATE TABLE Outage (
+    outage_id   SERIAL          PRIMARY KEY,
+    status      VARCHAR(50)     NOT NULL DEFAULT 'active'
+                    CHECK (status IN ('active', 'resolved')),
+    start_time  TIMESTAMP       NOT NULL DEFAULT NOW(),
+    end_time    TIMESTAMP,
+    infr_id     INT     
+                    REFERENCES infrastructure_unit(infr_id) ON DELETE CASCADE 
+);
+
+CREATE TABLE MaintenanceHistory (
+    history_id   SERIAL         PRIMARY KEY,
+    action_taken TEXT           NOT NULL,
+    timestamp    TIMESTAMP      NOT NULL DEFAULT NOW(),
+    request_id   INT            NOT NULL
+                    REFERENCES MaintenanceRequest(request_id)
+                    ON DELETE CASCADE
+);
+
+CREATE TABLE Sensor (
+    sensor_id   SERIAL          PRIMARY KEY,
+    sensor_type VARCHAR(100)    NOT NULL,
+    infr_id     INT
+                    REFERENCES InfrastructureUnit(infr_id)
+                    ON DELETE CASCADE
+);
+
+CREATE TABLE SensorData (
+    data_id     SERIAL          PRIMARY KEY,
+    value       DECIMAL(10, 4)  NOT NULL,
+    timestamp   TIMESTAMP       NOT NULL DEFAULT NOW(),
+    sensor_id   INT             NOT NULL
+                    REFERENCES Sensor(sensor_id)
+                    ON DELETE CASCADE
+);
+
+CREATE TABLE UtilityType (
+    utility_id  SERIAL          PRIMARY KEY,
+    name        VARCHAR(100)    NOT NULL UNIQUE
+);
+
+CREATE TABLE Bill (
+    bill_id     SERIAL          PRIMARY KEY,
+    amount      DECIMAL(10, 2)  NOT NULL,
+    due_date    DATE            NOT NULL,
+    status      VARCHAR(50)     NOT NULL DEFAULT 'unpaid'
+                    CHECK (status IN ('unpaid', 'paid', 'overdue')),
+    user_id     INT             NOT NULL
+                    REFERENCES "User"(user_id)
+                    ON DELETE CASCADE,
+    utility_id  INT             NOT NULL
+                    REFERENCES UtilityType(utility_id)
+                    ON DELETE CASCADE
+);
+
+CREATE TABLE MaintenanceRequest (  
+    request_id      SERIAL      PRIMARY KEY,
+    reported_issue  TEXT        NOT NULL,
+    status          VARCHAR(50) NOT NULL DEFAULT 'pending'
+                        CHECK (status IN ('pending', 'in_progress', 'completed')),
+    outage_id INT REFERENCES Outage(outage_id ) ON DELETE SET NULL,
+);
+
+--Junction Tables
+CREATE TABLE InfrUnit_MaintRequest_Incident (
+    request_id INT REFERENCES MaintenanceRequest(request_id) ON DELETE CASCADE,
+    infr_id  INT REFERENCES InfrastructureUnit(infr_id ) ON DELETE CASCADE,
+    incident_id  INT REFERENCES Incident(incident_id ) ON DELETE CASCADE,
+    PRIMARY KEY (request_id, infr_id, incident_id)
+);
+
+CREATE TABLE LocationOutage (
+    location_id INT REFERENCES Location(location_id) ON DELETE CASCADE,
+    outage_id INT REFERENCES outage(outage_id) ON DELETE CASCADE,
+    PRIMARY KEY (location_id, outage_id)
+);
