@@ -13,11 +13,11 @@ DROP TABLE IF EXISTS MaintenanceRequest CASCADE;
 DROP TABLE IF EXISTS Sensor CASCADE;
 DROP TABLE IF EXISTS Outage CASCADE;
 DROP TABLE IF EXISTS Users CASCADE;
+DROP TABLE IF EXISTS InfrastructureUnit CASCADE;
 
 -- Drop Independent/Parent Tables
 DROP TABLE IF EXISTS Role CASCADE;
 DROP TABLE IF EXISTS Location CASCADE;
-DROP TABLE IF EXISTS InfrastructureUnit CASCADE;
 DROP TABLE IF EXISTS EmergencyUnit CASCADE;
 DROP TABLE IF EXISTS UtilityType CASCADE;
 
@@ -142,7 +142,7 @@ CREATE TABLE MaintenanceRequest (
     reported_issue  TEXT        NOT NULL,
     status          VARCHAR(50) NOT NULL DEFAULT 'pending'
                         CHECK (status IN ('pending', 'in_progress', 'completed')),
-    outage_id INT REFERENCES Outage(outage_id ) ON DELETE SET NULL,
+    outage_id INT REFERENCES Outage(outage_id ) ON DELETE SET NULL
 );
 
 --Junction Tables
