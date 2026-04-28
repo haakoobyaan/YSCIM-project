@@ -40,7 +40,7 @@ CREATE TABLE Users (
     email       VARCHAR(255)    NOT NULL UNIQUE,
     phone       VARCHAR(20),
     password    VARCHAR(255)    NOT NULL,
-    role_id     INT             NOT NULL
+    role_id     INT             
                     REFERENCES Role(role_id)
                     ON DELETE SET NULL,
     location_id INT
@@ -76,7 +76,7 @@ CREATE TABLE Incident (
                     CHECK (status IN ('open', 'in_progress', 'resolved')),
     created_at  TIMESTAMP       NOT NULL DEFAULT NOW(),
     resolved_at TIMESTAMP,
-    reported_by INT             NOT NULL
+    reported_by INT            
                     REFERENCES Users(user_id)
                     ON DELETE SET NULL,
     location_id INT             NOT NULL
