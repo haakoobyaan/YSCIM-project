@@ -89,16 +89,7 @@ CREATE TABLE Outage (
     start_time  TIMESTAMP       NOT NULL DEFAULT NOW(),
     end_time    TIMESTAMP,
     infr_id     INT     
-                    REFERENCES infrastructure_unit(infr_id) ON DELETE CASCADE 
-);
-
-CREATE TABLE MaintenanceHistory (
-    history_id   SERIAL         PRIMARY KEY,
-    action_taken TEXT           NOT NULL,
-    timestamp    TIMESTAMP      NOT NULL DEFAULT NOW(),
-    request_id   INT            NOT NULL
-                    REFERENCES MaintenanceRequest(request_id)
-                    ON DELETE CASCADE
+                    REFERENCES InfrastructureUnit(infr_id) ON DELETE CASCADE 
 );
 
 CREATE TABLE Sensor (
@@ -130,7 +121,7 @@ CREATE TABLE Bill (
     status      VARCHAR(50)     NOT NULL DEFAULT 'unpaid'
                     CHECK (status IN ('unpaid', 'paid', 'overdue')),
     user_id     INT             NOT NULL
-                    REFERENCES "User"(user_id)
+                    REFERENCES Users(user_id)
                     ON DELETE CASCADE,
     utility_id  INT             NOT NULL
                     REFERENCES UtilityType(utility_id)
@@ -143,6 +134,15 @@ CREATE TABLE MaintenanceRequest (
     status          VARCHAR(50) NOT NULL DEFAULT 'pending'
                         CHECK (status IN ('pending', 'in_progress', 'completed')),
     outage_id INT REFERENCES Outage(outage_id ) ON DELETE SET NULL
+);
+
+CREATE TABLE MaintenanceHistory (
+    history_id   SERIAL         PRIMARY KEY,
+    action_taken TEXT           NOT NULL,
+    timestamp    TIMESTAMP      NOT NULL DEFAULT NOW(),
+    request_id   INT            NOT NULL
+                    REFERENCES MaintenanceRequest(request_id)
+                    ON DELETE CASCADE
 );
 
 --Junction Tables
