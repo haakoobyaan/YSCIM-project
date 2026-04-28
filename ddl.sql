@@ -112,6 +112,8 @@ CREATE TABLE UtilityType (
     utility_id  SERIAL          PRIMARY KEY,
     name        VARCHAR(100)    NOT NULL UNIQUE
 );
+ALTER TABLE UtilityType
+ADD CONSTRAINT chk_utility_type CHECK (type IN ('electricity', 'water', 'gas', 'internet', 'heating'));
 
 CREATE TABLE Bill (
     bill_id     SERIAL          PRIMARY KEY,
