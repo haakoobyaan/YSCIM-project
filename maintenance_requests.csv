@@ -1,0 +1,1001 @@
+request_id,reported_issue,status
+1,Flooded street section,completed
+2,Gas pipeline issue,in_progress
+3,Water leakage detected,in_progress
+4,Public transport stop damage,in_progress
+5,Water leakage detected,in_progress
+6,Construction debris blocking road,in_progress
+7,Bridge structural issue,pending
+8,Traffic signal malfunction,in_progress
+9,Fallen tree blocking road,in_progress
+10,Broken streetlight,in_progress
+11,Water leakage detected,completed
+12,Internet connectivity outage,in_progress
+13,Flooded street section,pending
+14,Traffic signal malfunction,pending
+15,Damaged road signs,in_progress
+16,Traffic signal malfunction,completed
+17,Bridge structural issue,completed
+18,Internet connectivity outage,pending
+19,Noise complaint,pending
+20,Road surface damage,completed
+21,Fallen tree blocking road,pending
+22,Internet connectivity outage,in_progress
+23,Construction debris blocking road,pending
+24,Noise complaint,pending
+25,Gas pipeline issue,completed
+26,Public transport stop damage,pending
+27,Bridge structural issue,pending
+28,Power outage in area,completed
+29,Heating system failure,pending
+30,Heating system failure,pending
+31,Traffic signal malfunction,pending
+32,Road surface damage,in_progress
+33,Water leakage detected,pending
+34,Fallen tree blocking road,pending
+35,Construction debris blocking road,pending
+36,Sewage system blockage,in_progress
+37,Broken streetlight,pending
+38,Damaged road signs,pending
+39,Flooded street section,completed
+40,Heating system failure,completed
+41,Public transport stop damage,completed
+42,Traffic signal malfunction,pending
+43,Gas pipeline issue,completed
+44,Construction debris blocking road,pending
+45,Bridge structural issue,pending
+46,Road surface damage,completed
+47,Gas pipeline issue,pending
+48,Road surface damage,pending
+49,Heating system failure,pending
+50,Gas pipeline issue,in_progress
+51,Bridge structural issue,completed
+52,Damaged road signs,pending
+53,Water leakage detected,in_progress
+54,Traffic signal malfunction,pending
+55,Road surface damage,pending
+56,Noise complaint,in_progress
+57,Traffic signal malfunction,in_progress
+58,Gas pipeline issue,in_progress
+59,Internet connectivity outage,pending
+60,Public transport stop damage,pending
+61,Bridge structural issue,pending
+62,Internet connectivity outage,completed
+63,Flooded street section,in_progress
+64,Construction debris blocking road,pending
+65,Gas pipeline issue,pending
+66,Internet connectivity outage,pending
+67,Internet connectivity outage,in_progress
+68,Traffic signal malfunction,in_progress
+69,Broken streetlight,pending
+70,Public transport stop damage,pending
+71,Flooded street section,pending
+72,Construction debris blocking road,pending
+73,Road surface damage,pending
+74,Power outage in area,completed
+75,Bridge structural issue,pending
+76,Sewage system blockage,pending
+77,Public transport stop damage,completed
+78,Heating system failure,pending
+79,Road surface damage,in_progress
+80,Flooded street section,completed
+81,Road surface damage,pending
+82,Public transport stop damage,in_progress
+83,Broken streetlight,pending
+84,Flooded street section,pending
+85,Road surface damage,pending
+86,Damaged road signs,pending
+87,Noise complaint,pending
+88,Sewage system blockage,pending
+89,Flooded street section,completed
+90,Bridge structural issue,completed
+91,Construction debris blocking road,in_progress
+92,Public transport stop damage,pending
+93,Power outage in area,in_progress
+94,Bridge structural issue,in_progress
+95,Damaged road signs,in_progress
+96,Road surface damage,in_progress
+97,Water leakage detected,in_progress
+98,Broken streetlight,pending
+99,Bridge structural issue,completed
+100,Sewage system blockage,completed
+101,Damaged road signs,in_progress
+102,Traffic signal malfunction,in_progress
+103,Construction debris blocking road,pending
+104,Fallen tree blocking road,pending
+105,Water leakage detected,completed
+106,Damaged road signs,pending
+107,Public transport stop damage,pending
+108,Construction debris blocking road,completed
+109,Traffic signal malfunction,completed
+110,Gas pipeline issue,in_progress
+111,Bridge structural issue,pending
+112,Fallen tree blocking road,in_progress
+113,Power outage in area,completed
+114,Traffic signal malfunction,pending
+115,Traffic signal malfunction,pending
+116,Gas pipeline issue,completed
+117,Heating system failure,completed
+118,Construction debris blocking road,in_progress
+119,Sewage system blockage,completed
+120,Sewage system blockage,completed
+121,Bridge structural issue,pending
+122,Power outage in area,completed
+123,Bridge structural issue,pending
+124,Noise complaint,pending
+125,Road surface damage,pending
+126,Sewage system blockage,completed
+127,Gas pipeline issue,pending
+128,Fallen tree blocking road,pending
+129,Noise complaint,pending
+130,Construction debris blocking road,in_progress
+131,Broken streetlight,completed
+132,Broken streetlight,pending
+133,Road surface damage,in_progress
+134,Fallen tree blocking road,in_progress
+135,Road surface damage,in_progress
+136,Traffic signal malfunction,pending
+137,Gas pipeline issue,pending
+138,Flooded street section,in_progress
+139,Bridge structural issue,in_progress
+140,Sewage system blockage,completed
+141,Sewage system blockage,in_progress
+142,Road surface damage,pending
+143,Damaged road signs,in_progress
+144,Power outage in area,pending
+145,Water leakage detected,in_progress
+146,Damaged road signs,pending
+147,Road surface damage,pending
+148,Construction debris blocking road,in_progress
+149,Sewage system blockage,in_progress
+150,Power outage in area,pending
+151,Bridge structural issue,in_progress
+152,Fallen tree blocking road,pending
+153,Power outage in area,pending
+154,Fallen tree blocking road,pending
+155,Damaged road signs,pending
+156,Broken streetlight,pending
+157,Traffic signal malfunction,in_progress
+158,Water leakage detected,pending
+159,Fallen tree blocking road,in_progress
+160,Bridge structural issue,completed
+161,Damaged road signs,pending
+162,Damaged road signs,pending
+163,Flooded street section,pending
+164,Water leakage detected,completed
+165,Bridge structural issue,completed
+166,Construction debris blocking road,in_progress
+167,Power outage in area,in_progress
+168,Bridge structural issue,in_progress
+169,Fallen tree blocking road,in_progress
+170,Water leakage detected,completed
+171,Fallen tree blocking road,pending
+172,Damaged road signs,pending
+173,Fallen tree blocking road,pending
+174,Broken streetlight,completed
+175,Fallen tree blocking road,in_progress
+176,Heating system failure,pending
+177,Public transport stop damage,pending
+178,Internet connectivity outage,pending
+179,Construction debris blocking road,pending
+180,Flooded street section,pending
+181,Road surface damage,in_progress
+182,Gas pipeline issue,in_progress
+183,Broken streetlight,in_progress
+184,Broken streetlight,completed
+185,Gas pipeline issue,pending
+186,Gas pipeline issue,pending
+187,Road surface damage,in_progress
+188,Internet connectivity outage,completed
+189,Road surface damage,in_progress
+190,Water leakage detected,in_progress
+191,Flooded street section,in_progress
+192,Broken streetlight,pending
+193,Public transport stop damage,pending
+194,Public transport stop damage,completed
+195,Public transport stop damage,pending
+196,Power outage in area,pending
+197,Flooded street section,in_progress
+198,Construction debris blocking road,pending
+199,Construction debris blocking road,in_progress
+200,Broken streetlight,pending
+201,Internet connectivity outage,in_progress
+202,Flooded street section,completed
+203,Road surface damage,pending
+204,Noise complaint,in_progress
+205,Bridge structural issue,in_progress
+206,Damaged road signs,pending
+207,Sewage system blockage,completed
+208,Road surface damage,pending
+209,Fallen tree blocking road,pending
+210,Power outage in area,pending
+211,Damaged road signs,pending
+212,Bridge structural issue,in_progress
+213,Heating system failure,pending
+214,Broken streetlight,pending
+215,Bridge structural issue,pending
+216,Heating system failure,in_progress
+217,Fallen tree blocking road,pending
+218,Road surface damage,pending
+219,Flooded street section,completed
+220,Broken streetlight,completed
+221,Power outage in area,completed
+222,Gas pipeline issue,pending
+223,Fallen tree blocking road,pending
+224,Gas pipeline issue,pending
+225,Power outage in area,completed
+226,Water leakage detected,in_progress
+227,Construction debris blocking road,in_progress
+228,Damaged road signs,in_progress
+229,Public transport stop damage,in_progress
+230,Water leakage detected,pending
+231,Damaged road signs,in_progress
+232,Traffic signal malfunction,pending
+233,Broken streetlight,pending
+234,Water leakage detected,pending
+235,Construction debris blocking road,pending
+236,Road surface damage,pending
+237,Broken streetlight,pending
+238,Traffic signal malfunction,in_progress
+239,Broken streetlight,completed
+240,Sewage system blockage,in_progress
+241,Power outage in area,pending
+242,Damaged road signs,pending
+243,Traffic signal malfunction,in_progress
+244,Construction debris blocking road,pending
+245,Internet connectivity outage,pending
+246,Construction debris blocking road,in_progress
+247,Fallen tree blocking road,pending
+248,Road surface damage,completed
+249,Construction debris blocking road,in_progress
+250,Damaged road signs,completed
+251,Noise complaint,completed
+252,Construction debris blocking road,completed
+253,Flooded street section,completed
+254,Broken streetlight,pending
+255,Internet connectivity outage,in_progress
+256,Power outage in area,in_progress
+257,Road surface damage,in_progress
+258,Heating system failure,pending
+259,Internet connectivity outage,completed
+260,Heating system failure,pending
+261,Bridge structural issue,pending
+262,Traffic signal malfunction,completed
+263,Traffic signal malfunction,pending
+264,Public transport stop damage,pending
+265,Sewage system blockage,pending
+266,Fallen tree blocking road,pending
+267,Sewage system blockage,pending
+268,Broken streetlight,pending
+269,Broken streetlight,pending
+270,Sewage system blockage,completed
+271,Fallen tree blocking road,pending
+272,Public transport stop damage,completed
+273,Traffic signal malfunction,completed
+274,Heating system failure,pending
+275,Gas pipeline issue,pending
+276,Fallen tree blocking road,in_progress
+277,Noise complaint,in_progress
+278,Fallen tree blocking road,pending
+279,Gas pipeline issue,completed
+280,Internet connectivity outage,completed
+281,Sewage system blockage,completed
+282,Internet connectivity outage,pending
+283,Public transport stop damage,pending
+284,Sewage system blockage,pending
+285,Internet connectivity outage,in_progress
+286,Flooded street section,pending
+287,Power outage in area,pending
+288,Power outage in area,pending
+289,Water leakage detected,pending
+290,Bridge structural issue,completed
+291,Flooded street section,pending
+292,Traffic signal malfunction,in_progress
+293,Water leakage detected,pending
+294,Sewage system blockage,pending
+295,Water leakage detected,in_progress
+296,Damaged road signs,in_progress
+297,Power outage in area,completed
+298,Gas pipeline issue,pending
+299,Broken streetlight,in_progress
+300,Internet connectivity outage,pending
+301,Damaged road signs,completed
+302,Fallen tree blocking road,in_progress
+303,Sewage system blockage,pending
+304,Damaged road signs,pending
+305,Power outage in area,pending
+306,Gas pipeline issue,in_progress
+307,Road surface damage,in_progress
+308,Traffic signal malfunction,pending
+309,Road surface damage,in_progress
+310,Water leakage detected,pending
+311,Road surface damage,pending
+312,Internet connectivity outage,pending
+313,Construction debris blocking road,pending
+314,Damaged road signs,pending
+315,Sewage system blockage,completed
+316,Sewage system blockage,pending
+317,Construction debris blocking road,completed
+318,Sewage system blockage,in_progress
+319,Power outage in area,completed
+320,Power outage in area,pending
+321,Traffic signal malfunction,in_progress
+322,Sewage system blockage,in_progress
+323,Fallen tree blocking road,pending
+324,Construction debris blocking road,pending
+325,Gas pipeline issue,pending
+326,Heating system failure,pending
+327,Damaged road signs,completed
+328,Damaged road signs,in_progress
+329,Damaged road signs,pending
+330,Bridge structural issue,pending
+331,Flooded street section,completed
+332,Heating system failure,pending
+333,Construction debris blocking road,in_progress
+334,Heating system failure,pending
+335,Damaged road signs,pending
+336,Broken streetlight,pending
+337,Water leakage detected,pending
+338,Flooded street section,pending
+339,Heating system failure,in_progress
+340,Gas pipeline issue,in_progress
+341,Traffic signal malfunction,pending
+342,Power outage in area,in_progress
+343,Noise complaint,in_progress
+344,Road surface damage,completed
+345,Bridge structural issue,completed
+346,Traffic signal malfunction,pending
+347,Gas pipeline issue,pending
+348,Road surface damage,completed
+349,Noise complaint,completed
+350,Noise complaint,in_progress
+351,Flooded street section,pending
+352,Internet connectivity outage,pending
+353,Construction debris blocking road,in_progress
+354,Internet connectivity outage,pending
+355,Power outage in area,completed
+356,Construction debris blocking road,completed
+357,Public transport stop damage,pending
+358,Heating system failure,pending
+359,Noise complaint,in_progress
+360,Heating system failure,pending
+361,Public transport stop damage,in_progress
+362,Flooded street section,pending
+363,Water leakage detected,pending
+364,Damaged road signs,in_progress
+365,Road surface damage,completed
+366,Water leakage detected,completed
+367,Broken streetlight,pending
+368,Damaged road signs,pending
+369,Construction debris blocking road,pending
+370,Broken streetlight,pending
+371,Internet connectivity outage,pending
+372,Damaged road signs,in_progress
+373,Construction debris blocking road,completed
+374,Flooded street section,in_progress
+375,Traffic signal malfunction,completed
+376,Road surface damage,pending
+377,Public transport stop damage,pending
+378,Flooded street section,pending
+379,Damaged road signs,pending
+380,Flooded street section,pending
+381,Heating system failure,in_progress
+382,Fallen tree blocking road,pending
+383,Heating system failure,completed
+384,Noise complaint,pending
+385,Sewage system blockage,pending
+386,Sewage system blockage,completed
+387,Noise complaint,completed
+388,Gas pipeline issue,in_progress
+389,Gas pipeline issue,in_progress
+390,Public transport stop damage,pending
+391,Gas pipeline issue,pending
+392,Water leakage detected,completed
+393,Road surface damage,in_progress
+394,Noise complaint,completed
+395,Flooded street section,completed
+396,Heating system failure,pending
+397,Noise complaint,pending
+398,Fallen tree blocking road,completed
+399,Noise complaint,pending
+400,Fallen tree blocking road,in_progress
+401,Flooded street section,in_progress
+402,Damaged road signs,pending
+403,Public transport stop damage,in_progress
+404,Broken streetlight,pending
+405,Flooded street section,completed
+406,Flooded street section,completed
+407,Noise complaint,pending
+408,Gas pipeline issue,pending
+409,Public transport stop damage,completed
+410,Noise complaint,pending
+411,Public transport stop damage,in_progress
+412,Flooded street section,pending
+413,Water leakage detected,in_progress
+414,Internet connectivity outage,in_progress
+415,Bridge structural issue,in_progress
+416,Road surface damage,pending
+417,Gas pipeline issue,completed
+418,Bridge structural issue,in_progress
+419,Heating system failure,in_progress
+420,Power outage in area,in_progress
+421,Public transport stop damage,in_progress
+422,Gas pipeline issue,pending
+423,Fallen tree blocking road,completed
+424,Noise complaint,pending
+425,Damaged road signs,pending
+426,Internet connectivity outage,completed
+427,Heating system failure,in_progress
+428,Road surface damage,pending
+429,Internet connectivity outage,pending
+430,Sewage system blockage,pending
+431,Flooded street section,pending
+432,Internet connectivity outage,pending
+433,Water leakage detected,pending
+434,Broken streetlight,pending
+435,Heating system failure,in_progress
+436,Internet connectivity outage,in_progress
+437,Construction debris blocking road,completed
+438,Water leakage detected,pending
+439,Noise complaint,in_progress
+440,Noise complaint,pending
+441,Broken streetlight,pending
+442,Sewage system blockage,pending
+443,Heating system failure,completed
+444,Heating system failure,in_progress
+445,Gas pipeline issue,in_progress
+446,Bridge structural issue,pending
+447,Broken streetlight,pending
+448,Damaged road signs,pending
+449,Flooded street section,pending
+450,Noise complaint,pending
+451,Power outage in area,completed
+452,Damaged road signs,pending
+453,Internet connectivity outage,completed
+454,Power outage in area,completed
+455,Damaged road signs,pending
+456,Broken streetlight,in_progress
+457,Sewage system blockage,in_progress
+458,Bridge structural issue,pending
+459,Fallen tree blocking road,pending
+460,Gas pipeline issue,pending
+461,Power outage in area,pending
+462,Heating system failure,in_progress
+463,Public transport stop damage,pending
+464,Sewage system blockage,in_progress
+465,Heating system failure,pending
+466,Water leakage detected,pending
+467,Gas pipeline issue,pending
+468,Road surface damage,pending
+469,Sewage system blockage,pending
+470,Gas pipeline issue,completed
+471,Flooded street section,completed
+472,Heating system failure,pending
+473,Water leakage detected,in_progress
+474,Broken streetlight,pending
+475,Gas pipeline issue,in_progress
+476,Power outage in area,pending
+477,Fallen tree blocking road,in_progress
+478,Flooded street section,in_progress
+479,Road surface damage,pending
+480,Power outage in area,completed
+481,Bridge structural issue,pending
+482,Water leakage detected,pending
+483,Broken streetlight,pending
+484,Damaged road signs,completed
+485,Gas pipeline issue,pending
+486,Traffic signal malfunction,pending
+487,Public transport stop damage,in_progress
+488,Noise complaint,in_progress
+489,Bridge structural issue,completed
+490,Bridge structural issue,pending
+491,Sewage system blockage,completed
+492,Broken streetlight,in_progress
+493,Internet connectivity outage,completed
+494,Broken streetlight,pending
+495,Gas pipeline issue,in_progress
+496,Damaged road signs,pending
+497,Water leakage detected,pending
+498,Damaged road signs,completed
+499,Traffic signal malfunction,pending
+500,Heating system failure,completed
+501,Damaged road signs,in_progress
+502,Internet connectivity outage,pending
+503,Road surface damage,pending
+504,Broken streetlight,in_progress
+505,Heating system failure,pending
+506,Traffic signal malfunction,pending
+507,Flooded street section,completed
+508,Water leakage detected,completed
+509,Broken streetlight,in_progress
+510,Construction debris blocking road,pending
+511,Fallen tree blocking road,in_progress
+512,Heating system failure,in_progress
+513,Internet connectivity outage,completed
+514,Broken streetlight,in_progress
+515,Traffic signal malfunction,in_progress
+516,Internet connectivity outage,pending
+517,Internet connectivity outage,pending
+518,Internet connectivity outage,pending
+519,Road surface damage,pending
+520,Internet connectivity outage,in_progress
+521,Sewage system blockage,pending
+522,Water leakage detected,pending
+523,Heating system failure,completed
+524,Heating system failure,in_progress
+525,Sewage system blockage,pending
+526,Broken streetlight,completed
+527,Road surface damage,pending
+528,Internet connectivity outage,pending
+529,Sewage system blockage,pending
+530,Fallen tree blocking road,completed
+531,Heating system failure,in_progress
+532,Heating system failure,pending
+533,Fallen tree blocking road,in_progress
+534,Flooded street section,pending
+535,Internet connectivity outage,pending
+536,Noise complaint,pending
+537,Public transport stop damage,in_progress
+538,Water leakage detected,completed
+539,Road surface damage,pending
+540,Heating system failure,pending
+541,Construction debris blocking road,pending
+542,Fallen tree blocking road,completed
+543,Bridge structural issue,in_progress
+544,Public transport stop damage,in_progress
+545,Heating system failure,completed
+546,Internet connectivity outage,pending
+547,Flooded street section,in_progress
+548,Water leakage detected,in_progress
+549,Gas pipeline issue,pending
+550,Fallen tree blocking road,pending
+551,Noise complaint,completed
+552,Traffic signal malfunction,pending
+553,Damaged road signs,pending
+554,Traffic signal malfunction,pending
+555,Power outage in area,pending
+556,Noise complaint,completed
+557,Fallen tree blocking road,pending
+558,Road surface damage,completed
+559,Damaged road signs,pending
+560,Fallen tree blocking road,in_progress
+561,Internet connectivity outage,pending
+562,Heating system failure,pending
+563,Internet connectivity outage,completed
+564,Public transport stop damage,pending
+565,Fallen tree blocking road,completed
+566,Traffic signal malfunction,in_progress
+567,Public transport stop damage,completed
+568,Internet connectivity outage,pending
+569,Power outage in area,pending
+570,Sewage system blockage,pending
+571,Heating system failure,in_progress
+572,Gas pipeline issue,pending
+573,Heating system failure,pending
+574,Construction debris blocking road,pending
+575,Broken streetlight,completed
+576,Internet connectivity outage,in_progress
+577,Broken streetlight,pending
+578,Noise complaint,completed
+579,Damaged road signs,pending
+580,Public transport stop damage,in_progress
+581,Sewage system blockage,in_progress
+582,Water leakage detected,pending
+583,Power outage in area,pending
+584,Traffic signal malfunction,pending
+585,Bridge structural issue,completed
+586,Public transport stop damage,pending
+587,Fallen tree blocking road,in_progress
+588,Sewage system blockage,pending
+589,Fallen tree blocking road,in_progress
+590,Bridge structural issue,pending
+591,Internet connectivity outage,completed
+592,Broken streetlight,in_progress
+593,Water leakage detected,pending
+594,Heating system failure,pending
+595,Heating system failure,in_progress
+596,Flooded street section,in_progress
+597,Broken streetlight,pending
+598,Damaged road signs,pending
+599,Traffic signal malfunction,completed
+600,Damaged road signs,in_progress
+601,Noise complaint,pending
+602,Gas pipeline issue,pending
+603,Power outage in area,completed
+604,Heating system failure,pending
+605,Flooded street section,completed
+606,Sewage system blockage,in_progress
+607,Road surface damage,in_progress
+608,Public transport stop damage,pending
+609,Flooded street section,pending
+610,Sewage system blockage,pending
+611,Heating system failure,pending
+612,Sewage system blockage,pending
+613,Broken streetlight,in_progress
+614,Gas pipeline issue,completed
+615,Construction debris blocking road,in_progress
+616,Traffic signal malfunction,pending
+617,Gas pipeline issue,in_progress
+618,Gas pipeline issue,in_progress
+619,Fallen tree blocking road,pending
+620,Heating system failure,pending
+621,Bridge structural issue,pending
+622,Road surface damage,pending
+623,Gas pipeline issue,pending
+624,Public transport stop damage,in_progress
+625,Damaged road signs,pending
+626,Construction debris blocking road,in_progress
+627,Construction debris blocking road,in_progress
+628,Road surface damage,in_progress
+629,Internet connectivity outage,pending
+630,Bridge structural issue,pending
+631,Sewage system blockage,completed
+632,Heating system failure,pending
+633,Power outage in area,pending
+634,Bridge structural issue,pending
+635,Road surface damage,in_progress
+636,Construction debris blocking road,in_progress
+637,Broken streetlight,in_progress
+638,Traffic signal malfunction,pending
+639,Road surface damage,pending
+640,Construction debris blocking road,pending
+641,Fallen tree blocking road,completed
+642,Gas pipeline issue,pending
+643,Public transport stop damage,pending
+644,Noise complaint,pending
+645,Damaged road signs,pending
+646,Bridge structural issue,pending
+647,Fallen tree blocking road,pending
+648,Internet connectivity outage,pending
+649,Public transport stop damage,pending
+650,Public transport stop damage,pending
+651,Bridge structural issue,pending
+652,Power outage in area,in_progress
+653,Fallen tree blocking road,completed
+654,Bridge structural issue,completed
+655,Damaged road signs,pending
+656,Heating system failure,completed
+657,Noise complaint,completed
+658,Road surface damage,pending
+659,Heating system failure,pending
+660,Gas pipeline issue,completed
+661,Traffic signal malfunction,pending
+662,Noise complaint,pending
+663,Sewage system blockage,in_progress
+664,Road surface damage,pending
+665,Noise complaint,pending
+666,Damaged road signs,completed
+667,Sewage system blockage,pending
+668,Noise complaint,pending
+669,Gas pipeline issue,pending
+670,Road surface damage,pending
+671,Noise complaint,completed
+672,Internet connectivity outage,pending
+673,Water leakage detected,in_progress
+674,Noise complaint,completed
+675,Gas pipeline issue,pending
+676,Construction debris blocking road,completed
+677,Bridge structural issue,in_progress
+678,Water leakage detected,in_progress
+679,Flooded street section,completed
+680,Heating system failure,pending
+681,Heating system failure,pending
+682,Construction debris blocking road,pending
+683,Noise complaint,pending
+684,Fallen tree blocking road,pending
+685,Bridge structural issue,in_progress
+686,Broken streetlight,in_progress
+687,Water leakage detected,in_progress
+688,Internet connectivity outage,in_progress
+689,Fallen tree blocking road,in_progress
+690,Sewage system blockage,completed
+691,Internet connectivity outage,in_progress
+692,Power outage in area,pending
+693,Bridge structural issue,in_progress
+694,Fallen tree blocking road,pending
+695,Noise complaint,in_progress
+696,Broken streetlight,in_progress
+697,Heating system failure,pending
+698,Power outage in area,in_progress
+699,Noise complaint,completed
+700,Noise complaint,in_progress
+701,Broken streetlight,pending
+702,Damaged road signs,pending
+703,Bridge structural issue,pending
+704,Fallen tree blocking road,in_progress
+705,Bridge structural issue,completed
+706,Construction debris blocking road,completed
+707,Damaged road signs,in_progress
+708,Bridge structural issue,completed
+709,Bridge structural issue,completed
+710,Flooded street section,pending
+711,Noise complaint,in_progress
+712,Public transport stop damage,pending
+713,Heating system failure,completed
+714,Construction debris blocking road,pending
+715,Damaged road signs,pending
+716,Broken streetlight,in_progress
+717,Sewage system blockage,pending
+718,Flooded street section,completed
+719,Broken streetlight,pending
+720,Power outage in area,in_progress
+721,Heating system failure,completed
+722,Gas pipeline issue,pending
+723,Noise complaint,in_progress
+724,Bridge structural issue,pending
+725,Fallen tree blocking road,in_progress
+726,Fallen tree blocking road,pending
+727,Fallen tree blocking road,pending
+728,Fallen tree blocking road,completed
+729,Heating system failure,pending
+730,Sewage system blockage,in_progress
+731,Flooded street section,completed
+732,Damaged road signs,completed
+733,Noise complaint,in_progress
+734,Fallen tree blocking road,in_progress
+735,Noise complaint,pending
+736,Internet connectivity outage,in_progress
+737,Bridge structural issue,in_progress
+738,Sewage system blockage,pending
+739,Construction debris blocking road,pending
+740,Damaged road signs,completed
+741,Water leakage detected,pending
+742,Power outage in area,pending
+743,Traffic signal malfunction,pending
+744,Traffic signal malfunction,pending
+745,Public transport stop damage,pending
+746,Flooded street section,in_progress
+747,Traffic signal malfunction,pending
+748,Heating system failure,in_progress
+749,Noise complaint,pending
+750,Heating system failure,pending
+751,Traffic signal malfunction,pending
+752,Traffic signal malfunction,in_progress
+753,Water leakage detected,in_progress
+754,Heating system failure,in_progress
+755,Fallen tree blocking road,pending
+756,Road surface damage,pending
+757,Power outage in area,in_progress
+758,Fallen tree blocking road,completed
+759,Construction debris blocking road,pending
+760,Heating system failure,in_progress
+761,Bridge structural issue,pending
+762,Noise complaint,in_progress
+763,Broken streetlight,completed
+764,Public transport stop damage,pending
+765,Broken streetlight,pending
+766,Broken streetlight,in_progress
+767,Noise complaint,pending
+768,Public transport stop damage,in_progress
+769,Water leakage detected,in_progress
+770,Damaged road signs,in_progress
+771,Sewage system blockage,pending
+772,Damaged road signs,pending
+773,Bridge structural issue,completed
+774,Flooded street section,pending
+775,Flooded street section,pending
+776,Internet connectivity outage,in_progress
+777,Broken streetlight,pending
+778,Damaged road signs,in_progress
+779,Gas pipeline issue,in_progress
+780,Public transport stop damage,in_progress
+781,Power outage in area,pending
+782,Bridge structural issue,in_progress
+783,Construction debris blocking road,in_progress
+784,Gas pipeline issue,pending
+785,Broken streetlight,completed
+786,Gas pipeline issue,in_progress
+787,Heating system failure,in_progress
+788,Road surface damage,pending
+789,Public transport stop damage,pending
+790,Internet connectivity outage,pending
+791,Noise complaint,pending
+792,Broken streetlight,completed
+793,Internet connectivity outage,in_progress
+794,Road surface damage,in_progress
+795,Heating system failure,pending
+796,Internet connectivity outage,in_progress
+797,Damaged road signs,in_progress
+798,Broken streetlight,pending
+799,Flooded street section,pending
+800,Power outage in area,pending
+801,Damaged road signs,pending
+802,Public transport stop damage,pending
+803,Noise complaint,completed
+804,Construction debris blocking road,pending
+805,Internet connectivity outage,pending
+806,Gas pipeline issue,completed
+807,Broken streetlight,in_progress
+808,Heating system failure,pending
+809,Internet connectivity outage,pending
+810,Bridge structural issue,in_progress
+811,Bridge structural issue,completed
+812,Power outage in area,in_progress
+813,Internet connectivity outage,pending
+814,Public transport stop damage,pending
+815,Construction debris blocking road,pending
+816,Traffic signal malfunction,pending
+817,Broken streetlight,in_progress
+818,Damaged road signs,in_progress
+819,Traffic signal malfunction,in_progress
+820,Gas pipeline issue,in_progress
+821,Construction debris blocking road,pending
+822,Flooded street section,pending
+823,Water leakage detected,completed
+824,Water leakage detected,pending
+825,Bridge structural issue,pending
+826,Broken streetlight,pending
+827,Heating system failure,pending
+828,Construction debris blocking road,completed
+829,Fallen tree blocking road,in_progress
+830,Fallen tree blocking road,pending
+831,Water leakage detected,pending
+832,Internet connectivity outage,in_progress
+833,Public transport stop damage,in_progress
+834,Water leakage detected,pending
+835,Traffic signal malfunction,completed
+836,Heating system failure,pending
+837,Public transport stop damage,pending
+838,Water leakage detected,in_progress
+839,Gas pipeline issue,in_progress
+840,Noise complaint,in_progress
+841,Public transport stop damage,in_progress
+842,Heating system failure,pending
+843,Public transport stop damage,pending
+844,Heating system failure,in_progress
+845,Internet connectivity outage,in_progress
+846,Public transport stop damage,in_progress
+847,Gas pipeline issue,pending
+848,Power outage in area,pending
+849,Water leakage detected,in_progress
+850,Gas pipeline issue,in_progress
+851,Construction debris blocking road,completed
+852,Damaged road signs,pending
+853,Water leakage detected,pending
+854,Damaged road signs,completed
+855,Gas pipeline issue,pending
+856,Road surface damage,pending
+857,Construction debris blocking road,pending
+858,Damaged road signs,pending
+859,Power outage in area,pending
+860,Broken streetlight,completed
+861,Construction debris blocking road,pending
+862,Public transport stop damage,in_progress
+863,Flooded street section,in_progress
+864,Power outage in area,completed
+865,Fallen tree blocking road,pending
+866,Gas pipeline issue,in_progress
+867,Road surface damage,pending
+868,Power outage in area,pending
+869,Water leakage detected,pending
+870,Water leakage detected,pending
+871,Fallen tree blocking road,pending
+872,Heating system failure,pending
+873,Gas pipeline issue,in_progress
+874,Damaged road signs,pending
+875,Construction debris blocking road,pending
+876,Water leakage detected,in_progress
+877,Public transport stop damage,pending
+878,Power outage in area,completed
+879,Flooded street section,pending
+880,Construction debris blocking road,completed
+881,Water leakage detected,in_progress
+882,Flooded street section,completed
+883,Noise complaint,pending
+884,Bridge structural issue,completed
+885,Power outage in area,pending
+886,Bridge structural issue,completed
+887,Traffic signal malfunction,pending
+888,Noise complaint,in_progress
+889,Damaged road signs,pending
+890,Heating system failure,in_progress
+891,Broken streetlight,completed
+892,Damaged road signs,completed
+893,Bridge structural issue,pending
+894,Water leakage detected,pending
+895,Damaged road signs,pending
+896,Internet connectivity outage,pending
+897,Internet connectivity outage,pending
+898,Sewage system blockage,pending
+899,Road surface damage,pending
+900,Internet connectivity outage,pending
+901,Broken streetlight,completed
+902,Internet connectivity outage,in_progress
+903,Power outage in area,completed
+904,Water leakage detected,in_progress
+905,Damaged road signs,completed
+906,Sewage system blockage,in_progress
+907,Power outage in area,pending
+908,Gas pipeline issue,pending
+909,Traffic signal malfunction,pending
+910,Gas pipeline issue,completed
+911,Construction debris blocking road,pending
+912,Water leakage detected,pending
+913,Road surface damage,pending
+914,Bridge structural issue,pending
+915,Internet connectivity outage,pending
+916,Heating system failure,in_progress
+917,Damaged road signs,pending
+918,Broken streetlight,in_progress
+919,Traffic signal malfunction,pending
+920,Construction debris blocking road,in_progress
+921,Sewage system blockage,in_progress
+922,Noise complaint,completed
+923,Broken streetlight,pending
+924,Fallen tree blocking road,pending
+925,Flooded street section,pending
+926,Public transport stop damage,in_progress
+927,Sewage system blockage,in_progress
+928,Traffic signal malfunction,in_progress
+929,Fallen tree blocking road,pending
+930,Sewage system blockage,pending
+931,Construction debris blocking road,in_progress
+932,Water leakage detected,pending
+933,Water leakage detected,in_progress
+934,Bridge structural issue,pending
+935,Flooded street section,in_progress
+936,Noise complaint,completed
+937,Damaged road signs,completed
+938,Broken streetlight,completed
+939,Broken streetlight,pending
+940,Road surface damage,pending
+941,Power outage in area,in_progress
+942,Sewage system blockage,in_progress
+943,Traffic signal malfunction,pending
+944,Water leakage detected,pending
+945,Flooded street section,pending
+946,Heating system failure,completed
+947,Water leakage detected,in_progress
+948,Bridge structural issue,pending
+949,Fallen tree blocking road,in_progress
+950,Construction debris blocking road,in_progress
+951,Internet connectivity outage,completed
+952,Public transport stop damage,completed
+953,Traffic signal malfunction,in_progress
+954,Fallen tree blocking road,pending
+955,Gas pipeline issue,in_progress
+956,Power outage in area,pending
+957,Broken streetlight,completed
+958,Road surface damage,completed
+959,Flooded street section,pending
+960,Internet connectivity outage,pending
+961,Traffic signal malfunction,in_progress
+962,Heating system failure,pending
+963,Traffic signal malfunction,pending
+964,Internet connectivity outage,completed
+965,Fallen tree blocking road,in_progress
+966,Heating system failure,pending
+967,Flooded street section,in_progress
+968,Gas pipeline issue,pending
+969,Construction debris blocking road,completed
+970,Heating system failure,pending
+971,Water leakage detected,pending
+972,Damaged road signs,in_progress
+973,Public transport stop damage,completed
+974,Broken streetlight,completed
+975,Fallen tree blocking road,in_progress
+976,Construction debris blocking road,pending
+977,Broken streetlight,in_progress
+978,Construction debris blocking road,completed
+979,Damaged road signs,pending
+980,Construction debris blocking road,in_progress
+981,Power outage in area,pending
+982,Gas pipeline issue,in_progress
+983,Internet connectivity outage,pending
+984,Water leakage detected,in_progress
+985,Sewage system blockage,pending
+986,Noise complaint,pending
+987,Water leakage detected,pending
+988,Road surface damage,in_progress
+989,Water leakage detected,pending
+990,Road surface damage,pending
+991,Noise complaint,in_progress
+992,Public transport stop damage,pending
+993,Public transport stop damage,pending
+994,Construction debris blocking road,completed
+995,Water leakage detected,pending
+996,Noise complaint,in_progress
+997,Construction debris blocking road,completed
+998,Noise complaint,pending
+999,Gas pipeline issue,completed
+1000,Sewage system blockage,completed

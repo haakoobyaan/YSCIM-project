@@ -1,0 +1,199 @@
+history_id,action_taken,timestamp,request_id
+1,Problem fixed,2026-03-30 00:04:05,1
+2,Maintenance completed,2026-03-29 13:07:05,11
+3,Maintenance completed,2026-03-29 19:22:05,16
+4,Repair completed,2026-04-24 14:10:05,17
+5,Maintenance completed,2026-04-21 16:10:05,20
+6,Service restored,2026-04-14 14:49:05,25
+7,Problem fixed,2026-04-18 04:10:05,28
+8,Issue resolved,2026-04-14 06:53:05,39
+9,Service restored,2026-04-20 15:05:05,40
+10,Final inspection completed,2026-04-22 01:05:05,41
+11,Final inspection completed,2026-04-26 11:31:05,43
+12,Final inspection completed,2026-04-24 18:23:05,46
+13,Final inspection completed,2026-04-16 14:37:05,51
+14,Final inspection completed,2026-04-16 14:32:05,62
+15,Issue resolved,2026-04-23 19:02:05,74
+16,Issue resolved,2026-03-30 07:08:05,77
+17,Final inspection completed,2026-04-19 08:54:05,80
+18,Maintenance completed,2026-04-06 13:05:05,89
+19,Final inspection completed,2026-04-16 07:36:05,90
+20,Service restored,2026-04-18 15:48:05,99
+21,Repair completed,2026-04-27 18:33:05,100
+22,Problem fixed,2026-04-27 04:45:05,105
+23,Repair completed,2026-04-25 13:20:05,108
+24,Repair completed,2026-03-31 14:03:05,109
+25,Service restored,2026-04-12 15:04:05,113
+26,Problem fixed,2026-04-17 14:15:05,116
+27,Final inspection completed,2026-04-15 23:28:05,117
+28,Service restored,2026-04-20 20:39:05,119
+29,Service restored,2026-04-18 23:56:05,120
+30,Maintenance completed,2026-04-10 03:40:05,122
+31,Final inspection completed,2026-04-18 04:36:05,126
+32,Issue resolved,2026-03-30 09:22:05,131
+33,Repair completed,2026-04-08 23:44:05,140
+34,Service restored,2026-04-12 04:53:05,160
+35,Maintenance completed,2026-04-27 19:09:05,164
+36,Final inspection completed,2026-04-18 19:01:05,165
+37,Problem fixed,2026-04-23 14:52:05,170
+38,Service restored,2026-04-28 19:58:05,174
+39,Problem fixed,2026-04-07 15:07:05,184
+40,Repair completed,2026-04-12 00:38:05,188
+41,Service restored,2026-04-05 08:33:05,194
+42,Final inspection completed,2026-04-28 07:43:05,202
+43,Problem fixed,2026-04-20 16:19:05,207
+44,Final inspection completed,2026-04-18 12:47:05,219
+45,Maintenance completed,2026-04-10 02:05:05,220
+46,Maintenance completed,2026-04-05 21:02:05,221
+47,Service restored,2026-04-08 03:17:05,225
+48,Issue resolved,2026-04-26 16:47:05,239
+49,Final inspection completed,2026-04-06 19:45:05,248
+50,Maintenance completed,2026-04-14 03:24:05,250
+51,Repair completed,2026-04-27 10:11:05,251
+52,Issue resolved,2026-04-08 12:50:05,252
+53,Final inspection completed,2026-04-16 20:24:05,253
+54,Final inspection completed,2026-04-07 03:26:05,259
+55,Maintenance completed,2026-04-26 02:45:05,262
+56,Repair completed,2026-03-31 20:19:05,270
+57,Maintenance completed,2026-04-08 03:47:05,272
+58,Problem fixed,2026-04-21 16:07:05,273
+59,Maintenance completed,2026-04-12 00:28:05,279
+60,Repair completed,2026-04-08 07:05:05,280
+61,Repair completed,2026-04-03 02:05:05,281
+62,Maintenance completed,2026-04-02 03:21:05,290
+63,Problem fixed,2026-04-22 02:49:05,297
+64,Final inspection completed,2026-04-06 18:22:05,301
+65,Final inspection completed,2026-04-19 04:29:05,315
+66,Final inspection completed,2026-04-04 00:00:05,317
+67,Service restored,2026-04-08 22:46:05,319
+68,Issue resolved,2026-04-22 13:29:05,327
+69,Service restored,2026-04-10 21:00:05,331
+70,Problem fixed,2026-04-20 19:49:05,344
+71,Repair completed,2026-04-09 00:03:05,345
+72,Repair completed,2026-04-16 17:49:05,348
+73,Maintenance completed,2026-04-05 17:40:05,349
+74,Problem fixed,2026-04-15 12:59:05,355
+75,Issue resolved,2026-04-14 11:33:05,356
+76,Repair completed,2026-04-23 02:27:05,365
+77,Repair completed,2026-03-30 21:47:05,366
+78,Repair completed,2026-04-11 03:47:05,373
+79,Repair completed,2026-04-27 17:23:05,375
+80,Maintenance completed,2026-04-10 11:35:05,383
+81,Final inspection completed,2026-04-18 13:00:05,386
+82,Repair completed,2026-03-29 15:28:05,387
+83,Repair completed,2026-04-17 21:16:05,392
+84,Maintenance completed,2026-04-11 09:27:05,394
+85,Maintenance completed,2026-04-14 04:01:05,395
+86,Issue resolved,2026-04-16 02:06:05,398
+87,Final inspection completed,2026-04-21 08:14:05,405
+88,Problem fixed,2026-03-29 10:23:05,406
+89,Final inspection completed,2026-04-21 12:25:05,409
+90,Problem fixed,2026-04-13 08:08:05,417
+91,Maintenance completed,2026-04-28 01:56:05,423
+92,Repair completed,2026-04-25 23:19:05,426
+93,Repair completed,2026-04-29 00:22:05,437
+94,Repair completed,2026-03-31 04:51:05,443
+95,Final inspection completed,2026-04-27 09:45:05,451
+96,Maintenance completed,2026-03-29 04:19:05,453
+97,Repair completed,2026-03-29 17:17:05,454
+98,Final inspection completed,2026-04-28 17:30:05,470
+99,Issue resolved,2026-03-29 15:35:05,471
+100,Maintenance completed,2026-03-29 19:37:05,480
+101,Maintenance completed,2026-04-04 15:17:05,484
+102,Problem fixed,2026-04-23 07:54:05,489
+103,Repair completed,2026-04-26 16:41:05,491
+104,Maintenance completed,2026-04-11 02:53:05,493
+105,Problem fixed,2026-04-02 04:57:05,498
+106,Maintenance completed,2026-04-26 14:01:05,500
+107,Final inspection completed,2026-04-22 07:50:05,507
+108,Repair completed,2026-04-24 04:50:05,508
+109,Problem fixed,2026-04-17 15:11:05,513
+110,Problem fixed,2026-04-18 00:08:05,523
+111,Problem fixed,2026-04-07 19:46:05,526
+112,Service restored,2026-04-11 11:15:05,530
+113,Repair completed,2026-04-15 16:08:05,538
+114,Problem fixed,2026-04-28 08:38:05,542
+115,Issue resolved,2026-04-14 20:17:05,545
+116,Problem fixed,2026-04-13 04:25:05,551
+117,Final inspection completed,2026-04-22 08:36:05,556
+118,Final inspection completed,2026-04-15 21:03:05,558
+119,Issue resolved,2026-04-08 09:47:05,563
+120,Maintenance completed,2026-04-17 21:30:05,565
+121,Problem fixed,2026-04-24 08:53:05,567
+122,Maintenance completed,2026-04-06 19:52:05,575
+123,Final inspection completed,2026-04-09 12:40:05,578
+124,Repair completed,2026-04-09 22:55:05,585
+125,Service restored,2026-04-25 10:23:05,591
+126,Repair completed,2026-04-21 17:20:05,599
+127,Issue resolved,2026-04-20 22:11:05,603
+128,Issue resolved,2026-04-09 17:29:05,605
+129,Service restored,2026-04-02 11:00:05,614
+130,Repair completed,2026-03-29 06:57:05,631
+131,Service restored,2026-04-21 18:06:05,641
+132,Repair completed,2026-04-24 14:28:05,653
+133,Service restored,2026-04-10 23:25:05,654
+134,Final inspection completed,2026-03-29 11:04:05,656
+135,Maintenance completed,2026-04-07 03:14:05,657
+136,Final inspection completed,2026-04-24 03:44:05,660
+137,Maintenance completed,2026-04-26 14:24:05,666
+138,Maintenance completed,2026-04-19 14:53:05,671
+139,Maintenance completed,2026-04-20 16:14:05,674
+140,Service restored,2026-04-09 16:15:05,676
+141,Maintenance completed,2026-04-15 20:08:05,679
+142,Final inspection completed,2026-04-04 04:48:05,690
+143,Service restored,2026-04-12 14:21:05,699
+144,Issue resolved,2026-04-25 19:28:05,705
+145,Final inspection completed,2026-04-03 01:01:05,706
+146,Problem fixed,2026-04-18 22:14:05,708
+147,Problem fixed,2026-04-20 09:10:05,709
+148,Repair completed,2026-04-04 13:14:05,713
+149,Repair completed,2026-04-06 00:52:05,718
+150,Issue resolved,2026-04-23 08:55:05,721
+151,Service restored,2026-04-20 18:32:05,728
+152,Problem fixed,2026-04-19 17:22:05,731
+153,Maintenance completed,2026-04-10 04:20:05,732
+154,Maintenance completed,2026-04-06 23:20:05,740
+155,Problem fixed,2026-04-03 04:47:05,758
+156,Problem fixed,2026-04-27 20:11:05,763
+157,Problem fixed,2026-04-06 00:00:05,773
+158,Issue resolved,2026-04-09 18:12:05,785
+159,Issue resolved,2026-04-27 06:20:05,792
+160,Maintenance completed,2026-04-28 16:41:05,803
+161,Repair completed,2026-04-02 21:28:05,806
+162,Service restored,2026-04-11 09:52:05,811
+163,Maintenance completed,2026-04-11 21:30:05,823
+164,Maintenance completed,2026-04-20 02:22:05,828
+165,Service restored,2026-04-23 16:34:05,835
+166,Problem fixed,2026-04-22 10:58:05,851
+167,Service restored,2026-04-12 04:47:05,854
+168,Issue resolved,2026-04-27 13:39:05,860
+169,Repair completed,2026-04-25 12:03:05,864
+170,Issue resolved,2026-04-12 01:29:05,878
+171,Problem fixed,2026-04-03 03:58:05,880
+172,Problem fixed,2026-04-24 02:38:05,882
+173,Problem fixed,2026-04-03 03:48:05,884
+174,Issue resolved,2026-04-13 04:38:05,886
+175,Repair completed,2026-04-06 02:30:05,891
+176,Maintenance completed,2026-04-04 18:48:05,892
+177,Issue resolved,2026-04-07 00:38:05,901
+178,Problem fixed,2026-04-16 16:00:05,903
+179,Problem fixed,2026-04-09 15:10:05,905
+180,Repair completed,2026-04-25 13:50:05,910
+181,Service restored,2026-04-22 02:36:05,922
+182,Maintenance completed,2026-04-28 05:03:05,936
+183,Issue resolved,2026-04-14 18:02:05,937
+184,Problem fixed,2026-04-14 20:11:05,938
+185,Service restored,2026-04-23 02:01:05,946
+186,Service restored,2026-03-30 08:13:05,951
+187,Repair completed,2026-04-20 17:16:05,952
+188,Service restored,2026-04-22 03:13:05,957
+189,Final inspection completed,2026-04-27 11:52:05,958
+190,Repair completed,2026-04-11 12:51:05,964
+191,Issue resolved,2026-04-28 18:53:05,969
+192,Service restored,2026-04-15 06:14:05,973
+193,Repair completed,2026-04-03 03:49:05,974
+194,Service restored,2026-04-09 16:55:05,978
+195,Issue resolved,2026-04-01 17:51:05,994
+196,Maintenance completed,2026-04-07 03:40:05,997
+197,Final inspection completed,2026-04-13 17:48:05,999
+198,Problem fixed,2026-04-17 21:12:05,1000
