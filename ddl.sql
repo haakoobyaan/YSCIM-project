@@ -1,7 +1,29 @@
+-- Drop Junction Tables
+DROP TABLE IF EXISTS InfrUnit_MaintRequest_Incident CASCADE;
+DROP TABLE IF EXISTS LocationOutage CASCADE;
+
+-- Drop Tables with High Dependencies
+DROP TABLE IF EXISTS MaintenanceHistory CASCADE;
+DROP TABLE IF EXISTS SensorData CASCADE;
+DROP TABLE IF EXISTS Bill CASCADE;
+DROP TABLE IF EXISTS Incident CASCADE;
+DROP TABLE IF EXISTS MaintenanceRequest CASCADE;
+
+-- Drop Intermediate Tables
+DROP TABLE IF EXISTS Sensor CASCADE;
+DROP TABLE IF EXISTS Outage CASCADE;
+DROP TABLE IF EXISTS Users CASCADE;
+
+-- Drop Independent/Parent Tables
+DROP TABLE IF EXISTS Role CASCADE;
+DROP TABLE IF EXISTS Location CASCADE;
+DROP TABLE IF EXISTS InfrastructureUnit CASCADE;
+DROP TABLE IF EXISTS EmergencyUnit CASCADE;
+DROP TABLE IF EXISTS UtilityType CASCADE;
+
 CREATE TABLE Role (
     role_id     SERIAL          PRIMARY KEY,
-    role_name   VARCHAR(50)     NOT NULL UNIQUE DEFAULT 'citizen'
-                    CHECK (role_name IN ('citizen', 'stakeholder', 'admin', 'technician'))
+    role_name   VARCHAR(50)     NOT NULL UNIQUE 
 );
 
 CREATE TABLE Location (
