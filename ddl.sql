@@ -52,6 +52,8 @@ CREATE TABLE InfrastructureUnit (
     infr_id     SERIAL          PRIMARY KEY,
     type        VARCHAR(100)    NOT NULL
 );
+ALTER TABLE InfrastructureUnit
+ADD CONSTRAINT chk_infrastructure_type CHECK (type IN ('road', 'traffic_light', 'water_pipe', 'power_line', 'gas_pipe'))
 
 CREATE TABLE EmergencyUnit (
     unit_id     SERIAL          PRIMARY KEY,
@@ -60,6 +62,8 @@ CREATE TABLE EmergencyUnit (
     status      VARCHAR(50)     NOT NULL DEFAULT 'available'
                     CHECK (status IN ('available', 'dispatched', 'offline'))
 );
+ALTER TABLE EmergencyUnit
+ADD CONSTRAINT chk_emergency_type CHECK (type IN '(fire', 'medical', 'police', 'utility', 'road_repair'))
 
 CREATE TABLE Incident (
     incident_id SERIAL          PRIMARY KEY,
@@ -89,7 +93,10 @@ CREATE TABLE Outage (
     start_time  TIMESTAMP       NOT NULL DEFAULT NOW(),
     end_time    TIMESTAMP,
     infr_id     INT     
-                    REFERENCES InfrastructureUnit(infr_id) ON DELETE CASCADE 
+                    REFERENCES InfrastructureUnit(infr_id) 
+                    ON DELETE CASCADE,
+    request_id INT REFERENCES MaintenanceRequest(request_id) 
+                    ON DELETE SET NULL
 );
 
 CREATE TABLE Sensor (
@@ -132,8 +139,7 @@ CREATE TABLE MaintenanceRequest (
     request_id      SERIAL      PRIMARY KEY,
     reported_issue  TEXT        NOT NULL,
     status          VARCHAR(50) NOT NULL DEFAULT 'pending'
-                        CHECK (status IN ('pending', 'in_progress', 'completed')),
-    outage_id INT REFERENCES Outage(outage_id ) ON DELETE SET NULL
+                        CHECK (status IN ('pending', 'in_progress', 'completed'))
 );
 
 CREATE TABLE MaintenanceHistory (
