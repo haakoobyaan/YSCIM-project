@@ -52,8 +52,9 @@ CREATE TABLE InfrastructureUnit (
     infr_id     SERIAL          PRIMARY KEY,
     type        VARCHAR(100)    NOT NULL
 );
+
 ALTER TABLE InfrastructureUnit
-ADD CONSTRAINT chk_infrastructure_type CHECK (type IN ('road', 'traffic_light', 'water_pipe', 'power_line', 'gas_pipe'))
+ADD CONSTRAINT chk_infrastructure_type CHECK (type IN ('road', 'traffic_light', 'water_pipe', 'power_line', 'gas_pipe'));
 
 CREATE TABLE EmergencyUnit (
     unit_id     SERIAL          PRIMARY KEY,
@@ -63,7 +64,7 @@ CREATE TABLE EmergencyUnit (
                     CHECK (status IN ('available', 'dispatched', 'offline'))
 );
 ALTER TABLE EmergencyUnit
-ADD CONSTRAINT chk_emergency_type CHECK (type IN '(fire', 'medical', 'police', 'utility', 'road_repair'))
+ADD CONSTRAINT chk_emergency_type CHECK (type IN ('fire', 'medical', 'police', 'utility', 'road_repair'));
 
 CREATE TABLE Incident (
     incident_id SERIAL          PRIMARY KEY,
@@ -86,18 +87,6 @@ CREATE TABLE Incident (
                     ON DELETE SET NULL
 );
 
-CREATE TABLE Outage (
-    outage_id   SERIAL          PRIMARY KEY,
-    status      VARCHAR(50)     NOT NULL DEFAULT 'active'
-                    CHECK (status IN ('active', 'resolved')),
-    start_time  TIMESTAMP       NOT NULL DEFAULT NOW(),
-    end_time    TIMESTAMP,
-    infr_id     INT     
-                    REFERENCES InfrastructureUnit(infr_id) 
-                    ON DELETE CASCADE,
-    request_id INT REFERENCES MaintenanceRequest(request_id) 
-                    ON DELETE SET NULL
-);
 
 CREATE TABLE Sensor (
     sensor_id   SERIAL          PRIMARY KEY,
@@ -140,6 +129,19 @@ CREATE TABLE MaintenanceRequest (
     reported_issue  TEXT        NOT NULL,
     status          VARCHAR(50) NOT NULL DEFAULT 'pending'
                         CHECK (status IN ('pending', 'in_progress', 'completed'))
+);
+
+CREATE TABLE Outage (
+    outage_id   SERIAL          PRIMARY KEY,
+    status      VARCHAR(50)     NOT NULL DEFAULT 'active'
+                    CHECK (status IN ('active', 'resolved')),
+    start_time  TIMESTAMP       NOT NULL DEFAULT NOW(),
+    end_time    TIMESTAMP,
+    infr_id     INT     
+                    REFERENCES InfrastructureUnit(infr_id) 
+                    ON DELETE CASCADE,
+    request_id INT REFERENCES MaintenanceRequest(request_id) 
+                    ON DELETE SET NULL
 );
 
 CREATE TABLE MaintenanceHistory (
