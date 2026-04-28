@@ -61,7 +61,10 @@ CREATE TABLE EmergencyUnit (
     name        VARCHAR(100)    NOT NULL,
     type        VARCHAR(100)    NOT NULL,
     status      VARCHAR(50)     NOT NULL DEFAULT 'available'
-                    CHECK (status IN ('available', 'dispatched', 'offline'))
+                    CHECK (status IN ('available', 'dispatched', 'offline')),
+    location_id INT
+                    REFERENCES Location(location_id)
+                    ON DELETE SET NULL
 );
 ALTER TABLE EmergencyUnit
 ADD CONSTRAINT chk_emergency_type CHECK (type IN ('fire', 'medical', 'police', 'utility', 'road_repair'));
