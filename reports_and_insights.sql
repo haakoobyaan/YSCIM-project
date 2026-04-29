@@ -35,7 +35,9 @@ ORDER BY avg_resolution_time ASC;
 
 
 -- REPORT 3: Utility Revenue Tracking
--- Insight: Calculates the total expected vs. collected revenue for each utility type.
+-- Shows how much money the government has collected and how much is still unpaid for each utility.
+-- Help the government plan expenses and manage budgets.
+
 SELECT 
     ut.name AS utility_type,
     SUM(CASE WHEN b.status = 'paid' THEN b.amount ELSE 0 END) AS total_collected_amd,
