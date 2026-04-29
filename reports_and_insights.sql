@@ -1,21 +1,18 @@
--- DATABASE PROJECT: REAL-LIFE DATA OPERATIONS & REPORTS
--- Description: This script generates meaningful business insights, 
--- fulfilling the Join and Subquery requirements from Phase 3.
+ --- Analytical Tasks ---
 
--- ==============================================================================
--- PART 1: ANALYTICAL BUSINESS REPORTS (Meaningful Insights)
--- ==============================================================================
-
--- REPORT 1: Infrastructure Vulnerability Report
--- Insight: Identifies aging infrastructure by counting which units have the most incidents.
+ 
+-- 1: Infrastructure Vulnerability  
+-- Identifies aging infrastructure by counting which units have the most incidents.
 -- Useful for city planners deciding where to allocate replacement budgets.
 SELECT 
-    iu.infr_id, 
+    iu.infr_id,
+	l.district,
     iu.type AS infrastructure_type, 
     COUNT(i.incident_id) AS total_incidents
-FROM InfrastructureUnit iu
-LEFT JOIN Incident i ON iu.infr_id = i.infr_id
-GROUP BY iu.infr_id, iu.type
+FROM InfrastructureUnit iu 
+LEFT JOIN Incident i ON iu.infr_id = i.infr_id 
+LEFT JOIN location l ON l.location_id = i.location_id
+GROUP BY iu.infr_id, iu.type, l.district 
 ORDER BY total_incidents DESC
 LIMIT 10;
 
