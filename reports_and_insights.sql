@@ -2,16 +2,17 @@
 
  
 -- 1: Infrastructure Vulnerability  
--- Identifies aging infrastructure by counting which units have the most incidents.
+-- Identifies aging infrastructure by counting which units have the most incidents, broken down by district.
 -- Useful for city planners deciding where to allocate replacement budgets.
+
 SELECT 
-    iu.infr_id,
-	l.district,
+    iu.infr_id, 
     iu.type AS infrastructure_type, 
+	l.district,
     COUNT(i.incident_id) AS total_incidents
 FROM InfrastructureUnit iu 
-LEFT JOIN Incident i ON iu.infr_id = i.infr_id 
-LEFT JOIN location l ON l.location_id = i.location_id
+JOIN Incident i ON iu.infr_id = i.infr_id 
+JOIN location l ON l.location_id = i.location_id
 GROUP BY iu.infr_id, iu.type, l.district 
 ORDER BY total_incidents DESC
 LIMIT 10;
