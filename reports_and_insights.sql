@@ -105,20 +105,24 @@ WHERE b.bill_id IS NULL;
 -- ==============================================================================
 
 -- 1. CORRELATED SUBQUERY: Latest Sensor Readings
--- Business Logic: Gets only the absolute most recent data value for every sensor.
+--Gets only the absolute most recent data value for every sensor with its corresponding type. This helps to check what is happening across sensors right now.
 SELECT 
-    sd1.sensor_id, 
+    s.sensor_id, 
+    s.sensor_type, 
     sd1.value AS latest_reading, 
     sd1.timestamp
-FROM SensorData sd1
+FROM Sensor s
+LEFT JOIN SensorData sd1 ON s.sensor_id = sd1.sensor_id
 WHERE sd1.timestamp = (
     SELECT MAX(sd2.timestamp)
     FROM SensorData sd2
-    WHERE sd1.sensor_id = sd2.sensor_id
-);
+    WHERE sd2.sensor_id = s.sensor_id
+) OR sd1.timestamp IS NULL
+ORDER BY s.sensor_id ASC;
+
 
 -- 2. EXISTS SUBQUERY: Active Outage Alert Routing
--- Business Logic: Finds all user emails who live in a district currently experiencing an outage.
+--Finds all user emails who live in a district currently experiencing an outage.
 SELECT 
     u.f_name, 
     u.l_name, 
@@ -132,10 +136,10 @@ WHERE EXISTS (
     AND o.status = 'active'
 );
 
+
 -- 3. IN SUBQUERY: "Hero" Citizens (Civic Engagement Reward System)
--- Business Logic: Finds citizens whose reported incidents resulted in a fully 
--- completed maintenance repair. The city uses this to issue utility bill discounts 
--- as a reward for active civic engagement.
+--Finds citizens whose reported incidents resulted in a fully, completed maintenance repair. 
+-- The city uses this to issue utility bill discounts as a reward for active civic engagement :D
 SELECT 
     user_id, 
     f_name, 
