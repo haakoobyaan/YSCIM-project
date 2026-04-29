@@ -17,6 +17,7 @@ GROUP BY iu.infr_id, iu.type, l.district
 ORDER BY total_incidents DESC
 LIMIT 10;
 
+
 -- 2: Emergency Unit Efficiency
 -- Measures how efficiently each emergency unit resolves incidents.
 -- Calculates the average resolution time for completed incidents only.
@@ -47,6 +48,21 @@ JOIN Bill b ON ut.utility_id = b.utility_id
 GROUP BY ut.name
 ORDER BY total_collected_amd DESC;
 
+
+-- 4: Sensors with Frequent Abnormalities
+-- Identifies sensors that frequently report abnormal (value = zero) readings.
+-- Useful for detecting sensors with the most frequent abnormalities and prioritizing maintenance.
+ 
+SELECT 
+    s.sensor_id,
+    s.sensor_type,
+    COUNT(sd.data_id) AS abnormal_readings_count
+FROM Sensor s
+JOIN SensorData sd ON s.sensor_id = sd.sensor_id
+WHERE sd.value = 0
+GROUP BY s.sensor_id, s.sensor_type 
+ORDER BY abnormal_readings_count DESC
+LIMIT 10;
  
 -- PART 2: JOIN SPECIFICATIONS (3 Different Types of Joins)
  
