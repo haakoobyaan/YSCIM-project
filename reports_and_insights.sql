@@ -34,7 +34,7 @@ GROUP BY eu.name, eu.type
 ORDER BY avg_resolution_time ASC;
 
 
--- REPORT 3: Utility Revenue Tracking
+-- 3: Utility Revenue Tracking
 -- Shows how much money the government has collected and how much is still unpaid for each utility.
 -- Help the government plan expenses and manage budgets.
 
@@ -47,10 +47,9 @@ JOIN Bill b ON ut.utility_id = b.utility_id
 GROUP BY ut.name
 ORDER BY total_collected_amd DESC;
 
-
--- ==============================================================================
+ 
 -- PART 2: JOIN SPECIFICATIONS (3 Different Types of Joins)
--- ==============================================================================
+ 
 
 -- 1. INNER JOIN: Active Incident Dispatch Dashboard
 -- Business Logic: Live dashboard for dispatchers showing open incidents and units.
