@@ -17,8 +17,11 @@ GROUP BY iu.infr_id, iu.type, l.district
 ORDER BY total_incidents DESC
 LIMIT 10;
 
--- REPORT 2: Emergency Unit Efficiency
--- Insight: Calculates the average time it takes for emergency units to resolve an incident.
+-- 2: Emergency Unit Efficiency
+-- Measures how efficiently each emergency unit resolves incidents.
+-- Calculates the average resolution time for completed incidents only.
+-- Useful for identifying the fastest-performing units and units that may need more resources, training, or process improvements. (ORDER BY avg_resolution_time ASC/DESC)
+
 SELECT 
     eu.name AS unit_name, 
     eu.type AS unit_type, 
@@ -29,6 +32,7 @@ JOIN Incident i ON eu.unit_id = i.unit_id
 WHERE i.status = 'resolved'
 GROUP BY eu.name, eu.type
 ORDER BY avg_resolution_time ASC;
+
 
 -- REPORT 3: Utility Revenue Tracking
 -- Insight: Calculates the total expected vs. collected revenue for each utility type.
