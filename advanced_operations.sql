@@ -1,46 +1,76 @@
--- ==============================================================================
--- DATABASE PROJECT: ADVANCED PL/pgSQL OPERATIONS & PERFORMANCE
--- Group 6: Smart City Management System (Yerevan)
--- Description: Triggers, Stored Procedures, Functions, Transactions, 
--- Concurrency Control, and Index Optimization.
--- ==============================================================================
+-- Index Optimization, Triggers, Stored Procedures, Functions, Transactions, and Concurrency Control. 
 
+--------------------------------------------------------------------------------------------------------------------------------- 
 
--- ==============================================================================
--- PART 1: ADVANCED INDEXING STRATEGIES & ACCESS PATHS
--- ==============================================================================
--- Business Logic: As the Smart City generates millions of rows, these indexes 
--- prevent full-table scans for the most critical, frequently run queries.
+--- INDEX PERFORMANCE TESTING ---
+-- This script compares query execution before and after creating indexes.
+-- DROP INDEX ensures the first EXPLAIN ANALYZE runs without indexes.
+-- After each index is created, the same query is tested again.
+-- The goal is to show reduced execution time and a better access path.
 
--- 1. Partial Index on Active Incidents
--- Why: Dispatchers only care about 'open' or 'in_progress' incidents. 
--- A partial index saves massive disk space by ignoring resolved historical incidents.
-CREATE INDEX idx_active_incidents ON Incident(status) 
+-------------------------------------------
+
+DROP INDEX IF EXISTS idx_active_incidents;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Incident
 WHERE status IN ('open', 'in_progress');
 
--- 2. B-Tree Descending Index on Sensor Data
--- Why: The system always queries the MOST RECENT sensor reading. Sorting DESC natively speeds this up.
-CREATE INDEX idx_sensordata_timestamp ON SensorData(timestamp DESC);
+CREATE INDEX idx_active_incidents 
+ON Incident(status)
+WHERE status IN ('open', 'in_progress');
 
--- 3. Composite Index on User Bills
--- Why: When citizens log in, the app queries their specific ID and unpaid bills.
-CREATE INDEX idx_bill_user_status ON Bill(user_id, status);
+EXPLAIN ANALYZE
+SELECT *
+FROM Incident
+WHERE status IN ('open', 'in_progress');
 
-/* 
--- PROFESSOR TESTING SCRIPT (Index Access Paths)
--- Run this before and after creating the index to see "Seq Scan" change to "Index Scan"
-EXPLAIN ANALYZE SELECT * FROM Incident WHERE status = 'open';
-EXPLAIN ANALYZE SELECT * FROM SensorData ORDER BY timestamp DESC LIMIT 10;
-*/
+-------------------------------------------
 
+DROP INDEX IF EXISTS idx_sensordata_timestamp;
 
--- ==============================================================================
--- PART 2: STORED PROCEDURES (Transactions & Concurrency Control)
--- ==============================================================================
+EXPLAIN ANALYZE
+SELECT *
+FROM SensorData
+ORDER BY timestamp DESC
+LIMIT 10;
+
+CREATE INDEX idx_sensordata_timestamp 
+ON SensorData(timestamp DESC);
+
+EXPLAIN ANALYZE
+SELECT *
+FROM SensorData
+ORDER BY timestamp DESC
+LIMIT 10;
+
+-------------------------------------------
+
+DROP INDEX IF EXISTS idx_bill_user_status;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Bill
+WHERE user_id = 15 AND status = 'unpaid';
+
+CREATE INDEX idx_bill_user_status 
+ON Bill(user_id, status);
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Bill
+WHERE user_id = 15 AND status = 'unpaid';
+
+--------------------------------------------------------------------------------------------------------------------------------- 
+ 
+-- STORED PROCEDURES (Transactions & Concurrency Control)
+ 
 
 -- PROCEDURE 1: Complete Incident Resolution (With Transaction & Concurrency)
 -- Business Logic: When a repair is done, this safely closes the incident, frees up 
 -- the emergency unit, and logs the history.
+
 CREATE OR REPLACE PROCEDURE resolve_incident_safely(
     p_incident_id INT, 
     p_action_taken TEXT
