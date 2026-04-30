@@ -139,7 +139,7 @@ WHERE sd1.timestamp = (
 ORDER BY s.sensor_id ASC;
 
 
--- 2. EXISTS SUBQUERY: Active Outage Alert Routing
+-- 2. EXISTS SUBQUERY: Active Outage Alert Routing (USED IN A TRIGGER'S FUNCTION)
 -- Finds all user emails who live in a district currently experiencing an outage.
 SELECT 
     u.f_name, 
@@ -153,6 +153,34 @@ WHERE EXISTS (
     WHERE lo.location_id = u.location_id 
     AND o.status = 'active'
 );
+
+-- 2. EXISTS SUBQUERY
+-- Finds user-reported incidents that have remained unresolved for more than 7 days, and checks whether the same infrastructure unit later experienced an outage.
+-- Useful for identifying cases where delayed response to citizen reports may have allowed infrastructure problems to grow into larger service failures.
+
+SELECT 
+    i.incident_id,
+    i.type AS incident_type,
+    i.status AS incident_status,
+    i.created_at,
+    i.resolved_at,
+    u.user_id,
+    u.f_name,
+    u.l_name,
+    iu.infr_id,
+    iu.type AS infrastructure_type
+FROM Incident i
+JOIN Users u 
+    ON i.reported_by = u.user_id
+JOIN InfrastructureUnit iu 
+    ON i.infr_id = iu.infr_id
+WHERE (NOW() > i.created_at + INTERVAL '7 days' and i.status <> 'resolved')
+AND EXISTS (
+    SELECT 1
+    FROM Outage o
+	WHERE o.infr_id = i.infr_id
+        AND o.start_time > i.created_at + INTERVAL '7 days')
+ORDER BY i.created_at;
 
 
 -- 3. IN SUBQUERY: Civic Engagement Reward System
