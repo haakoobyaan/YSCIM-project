@@ -67,8 +67,6 @@ LIMIT 10;
 
 
 ----------------------------------------------------------------------------------------------
-
-
 ---  JOIN SPECIFICATIONS (3 Different Types of Joins) ---
  
 
@@ -120,12 +118,12 @@ WHERE sd.data_id IS NULL
 ORDER BY s.sensor_type, s.infr_id;
 
 
--- ==============================================================================
--- PART 3: SUBQUERY SPECIFICATIONS (3 Different Types of Subqueries)
--- ==============================================================================
+----------------------------------------------------------------------------------------------
+-- SUBQUERY SPECIFICATIONS (3 Different Types of Subqueries)
+ 
 
 -- 1. CORRELATED SUBQUERY: Latest Sensor Readings
---Gets only the absolute most recent data value for every sensor with its corresponding type. This helps to check what is happening across sensors right now.
+-- Gets only the absolute most recent data value for every sensor with its corresponding type. This helps to check what is happening across sensors right now.
 SELECT 
     s.sensor_id, 
     s.sensor_type, 
@@ -142,7 +140,7 @@ ORDER BY s.sensor_id ASC;
 
 
 -- 2. EXISTS SUBQUERY: Active Outage Alert Routing
---Finds all user emails who live in a district currently experiencing an outage.
+-- Finds all user emails who live in a district currently experiencing an outage.
 SELECT 
     u.f_name, 
     u.l_name, 
@@ -157,8 +155,8 @@ WHERE EXISTS (
 );
 
 
--- 3. IN SUBQUERY: "Hero" Citizens (Civic Engagement Reward System)
---Finds citizens whose reported incidents resulted in a fully, completed maintenance repair. 
+-- 3. IN SUBQUERY: Civic Engagement Reward System
+-- Finds citizens whose reported incidents resulted in a fully, completed maintenance repair. 
 -- The city uses this to issue utility bill discounts as a reward for active civic engagement :D
 SELECT 
     user_id, 
