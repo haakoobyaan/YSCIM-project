@@ -68,7 +68,7 @@ WHERE user_id = 15 AND status = 'unpaid';
  
 
 -- PROCEDURE 1: Complete Incident Resolution (With Transaction & Concurrency)
--- Business Logic: When a repair is done, this safely closes the incident, frees up 
+-- When a repair is done, this safely closes the incident, frees up 
 -- the emergency unit, and logs the history.
 
 CREATE OR REPLACE PROCEDURE resolve_incident_safely(
@@ -117,7 +117,7 @@ $$;
 
 
 -- PROCEDURE 2: Generate Monthly Bills (Batch Processing)
--- Business Logic: At the end of the month, automatically generate a flat utility 
+-- At the end of the month, automatically generate a flat utility 
 -- fee for all active citizens based on their registered location.
 CREATE OR REPLACE PROCEDURE generate_monthly_bills()
 LANGUAGE plpgsql
