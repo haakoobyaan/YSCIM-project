@@ -184,19 +184,32 @@ ORDER BY i.created_at;
 
 
 -- 3. IN SUBQUERY: Civic Engagement Reward System
--- Finds citizens whose reported incidents resulted in a fully, completed maintenance repair. 
--- The city uses this to issue utility bill discounts as a reward for active civic engagement :D
+-- Rewards citizens whose incident reports led to completed maintenance work.
+-- The more useful reports a citizen submitted, the higher discount percentage they receive.
+
 SELECT 
-    user_id, 
-    f_name, 
-    l_name, 
-    email
-FROM Users
-WHERE role_id = 1  -- Only standard citizens (Role 1 = citizen)
-AND user_id IN (
-    SELECT i.reported_by
-    FROM Incident i
-    JOIN InfrUnit_MaintRequest_Incident imri ON i.incident_id = imri.incident_id
-    JOIN MaintenanceRequest mr ON imri.request_id = mr.request_id
-    WHERE mr.status = 'completed'
-);
+    u.user_id, 
+    u.f_name, 
+    u.l_name, 
+    u.email,
+    COUNT(i.incident_id) AS useful_reports_count,
+
+    CASE
+        WHEN COUNT(i.incident_id) BETWEEN 1 AND 2 THEN '5% discount'
+        WHEN COUNT(i.incident_id) BETWEEN 3 AND 5 THEN '10% discount'
+        WHEN COUNT(i.incident_id) BETWEEN 6 AND 10 THEN '15% discount'
+        WHEN COUNT(i.incident_id) > 10 THEN '20% discount'
+        ELSE 'No discount'
+    END AS discount_reward
+
+FROM Users u
+JOIN Incident i 
+    ON u.user_id = i.reported_by
+JOIN InfrUnit_MaintRequest_Incident imri 
+    ON i.incident_id = imri.incident_id
+JOIN MaintenanceRequest mr 
+    ON imri.request_id = mr.request_id
+WHERE u.role_id = 1
+  AND mr.status = 'completed'
+GROUP BY u.user_id, u.f_name, u.l_name, u.email
+ORDER BY useful_reports_count DESC;
