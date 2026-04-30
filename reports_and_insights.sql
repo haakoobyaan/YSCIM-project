@@ -63,12 +63,18 @@ WHERE sd.value = 0
 GROUP BY s.sensor_id, s.sensor_type 
 ORDER BY abnormal_readings_count DESC
 LIMIT 10;
- 
--- PART 2: JOIN SPECIFICATIONS (3 Different Types of Joins)
+
+
+
+----------------------------------------------------------------------------------------------
+
+
+---  JOIN SPECIFICATIONS (3 Different Types of Joins) ---
  
 
--- 1. INNER JOIN: Active Incident Dispatch Dashboard
--- Business Logic: Live dashboard for dispatchers showing open incidents and units.
+-- 1. INNER JOIN:  
+-- Shows all active incidents with their district and assigned emergency unit to support real-time dispatch decisions.
+
 SELECT 
     i.incident_id,
     i.type AS emergency_type,
@@ -79,25 +85,39 @@ INNER JOIN Location l ON i.location_id = l.location_id
 INNER JOIN EmergencyUnit eu ON i.unit_id = eu.unit_id
 WHERE i.status = 'open' OR i.status = 'in_progress';
 
--- 2. LEFT JOIN: Unblemished Infrastructure
--- Business Logic: Finds infrastructure units that have NEVER caused an outage.
-SELECT 
-    iu.infr_id, 
-    iu.type
-FROM InfrastructureUnit iu
-LEFT JOIN Outage o ON iu.infr_id = o.infr_id
-WHERE o.outage_id IS NULL;
 
--- 3. LEFT JOIN EXCLUDING INNER (Anti-Join): Compliant Citizens
--- Business Logic: Finds "perfect" citizens who have NO unpaid bills.
+-- 2. LEFT JOIN 
+-- Shows each citizen and their total billed amount.
+-- Includes citizens even if they do not have any bills yet.
+-- Useful for checking billing coverage and understanding who has not entered the billing system.
+
 SELECT 
-    u.user_id, 
-    u.f_name, 
-    u.l_name, 
-    u.phone
+    u.user_id,
+    u.f_name,
+    u.l_name,
+    COUNT(b.bill_id) AS total_bills,
+    COALESCE(SUM(b.amount), 0) AS total_billed_amd       -- COALESCE replaces NULL with 0
 FROM Users u
-LEFT JOIN Bill b ON u.user_id = b.user_id AND b.status = 'unpaid'
-WHERE b.bill_id IS NULL;
+LEFT JOIN Bill b ON u.user_id = b.user_id
+GROUP BY u.user_id, u.f_name, u.l_name
+ORDER BY total_billed_amd ASC;
+
+
+-- 3. LEFT JOIN EXCLUDING INNER JOIN
+-- Sensors Without Recent Data
+-- Finds sensors that have not sent any readings in the last 7 days.
+-- Useful for detecting offline, broken, or disconnected sensors.
+
+ SELECT 
+    s.sensor_id,
+    s.sensor_type,
+    s.infr_id
+FROM Sensor s
+LEFT JOIN SensorData sd 
+    ON s.sensor_id = sd.sensor_id
+   AND sd.timestamp >= CURRENT_DATE - INTERVAL '7 days'
+WHERE sd.data_id IS NULL
+ORDER BY s.sensor_type, s.infr_id;
 
 
 -- ==============================================================================
