@@ -228,4 +228,92 @@ AFTER UPDATE ON MaintenanceRequest
 FOR EACH ROW
 EXECUTE FUNCTION trg_log_maintenance();
 
--- END OF SCRIPT
+
+
+
+==================================================================================================================================================================
+
+-- FUNCTIONS LYUDA
+1: Find Nearest Emergency Unit (Using Spherical Trigonometry, this is a cool thing we can use for calculations, as we have coordinate system)
+-- =================================================================================
+-- Description: Takes an incident's location and required emergency type, calculates 
+-- the exact distance in Kilometers to all available units using the Haversine formula, 
+-- and returns the closest one.
+
+CREATE OR REPLACE FUNCTION get_closest_emergency_unit(
+    p_incident_location_id INT, 
+    p_required_type VARCHAR
+)
+-- Notice this function RETURNS A TABLE (This is a massive flex in SQL!)
+RETURNS TABLE (unit_id INT, unit_name VARCHAR, distance_km NUMERIC) 
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_inc_lat DECIMAL(9,6);
+    v_inc_lon DECIMAL(9,6);
+BEGIN
+    -- Step 1: Find the exact Latitude and Longitude of the reported Incident
+    SELECT latitude, longitude INTO v_inc_lat, v_inc_lon
+    FROM Location 
+    WHERE location_id = p_incident_location_id;
+
+    -- Step 2: Calculate the distance to all available units of the required type
+    RETURN QUERY 
+    SELECT 
+        eu.unit_id,
+        eu.name,
+        -- The Haversine Formula (Calculates distance on a sphere in Kilometers)
+        (6371 * acos(
+            cos(radians(v_inc_lat)) * cos(radians(l.latitude)) * 
+            cos(radians(l.longitude) - radians(v_inc_lon)) + 
+            sin(radians(v_inc_lat)) * sin(radians(l.latitude))
+        ))::NUMERIC(10,2) AS distance_km
+    FROM EmergencyUnit eu
+    JOIN Location l ON eu.location_id = l.location_id
+    WHERE eu.status = 'available' 
+      AND eu.type = p_required_type
+    ORDER BY distance_km ASC
+    LIMIT 1; -- Only return the absolute closest one!
+END;
+$$;
+
+
+-- =================================================================================
+-- 2: Dynamic Infrastructure Health Grader (NOT SURE ABOUT THIS ONE)
+-- =================================================================================
+-- Description: Evaluates every infrastructure unit, calculates a penalty score based 
+-- on historical incidents and current outages, and assigns a dynamic letter grade.
+
+CREATE OR REPLACE FUNCTION generate_infrastructure_health_report()
+RETURNS TABLE (infr_id INT, type VARCHAR, penalty_score INT, health_grade VARCHAR) 
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN QUERY
+    WITH PenaltyData AS (
+        SELECT 
+            iu.infr_id,
+            iu.type,
+            -- Penalty Math: 10 points for every past incident, 50 points if currently causing an outage!
+            (COUNT(i.incident_id) * 10) + 
+            (SELECT COUNT(*) FROM Outage o WHERE o.infr_id = iu.infr_id AND o.status = 'active') * 50 AS calculated_score
+        FROM InfrastructureUnit iu
+        LEFT JOIN Incident i ON iu.infr_id = i.infr_id
+        GROUP BY iu.infr_id, iu.type
+    )
+    SELECT 
+        pd.infr_id,
+        pd.type,
+        pd.calculated_score::INT,
+        -- The Grading Algorithm
+        CASE 
+            WHEN pd.calculated_score = 0 THEN 'A (Perfect)'
+            WHEN pd.calculated_score <= 20 THEN 'B (Good)'
+            WHEN pd.calculated_score <= 50 THEN 'C (Needs Inspection)'
+            WHEN pd.calculated_score <= 100 THEN 'D (High Risk)'
+            ELSE 'F (Critical Failure)'
+        END::VARCHAR AS health_grade
+    FROM PenaltyData pd
+    ORDER BY pd.calculated_score DESC;
+END;
+$$;
