@@ -124,29 +124,9 @@ BEGIN
     SET unit_id = v_unit_id
     WHERE incident_id = p_incident_id;
 
-    -- Resolve the incident
-    UPDATE Incident
-    SET status = 'resolved',
-        resolved_at = NOW()
-    WHERE incident_id = p_incident_id;
-
-    -- Complete maintenance request
-    UPDATE MaintenanceRequest
-    SET status = 'completed'
-    WHERE request_id = v_request_id;
-
-    -- Log maintenance history
-    INSERT INTO MaintenanceHistory (action_taken, timestamp, request_id)
-    VALUES ('Incident handled by assigned emergency unit and resolved.', NOW(), v_request_id);
-
-    -- Free the unit again
-    UPDATE EmergencyUnit
-    SET status = 'available'
-    WHERE unit_id = v_unit_id;
-
     RAISE NOTICE
-        'Incident % assigned to unit % (%), distance % km, request % completed',
-        p_incident_id, v_unit_id, v_unit_type, v_distance, v_request_id;
+        'Incident % assigned to unit % (%), distance % km'
+        p_incident_id, v_unit_id, v_unit_type, v_distance;
 END;
 $$ LANGUAGE plpgsql;
 
