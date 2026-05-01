@@ -49,7 +49,7 @@ LEFT JOIN Incident my_i
 WHERE u.user_id = 1 AND o.status = 'active' AND i.status = 'open';
 
 
--- Stakeholder View --
+-- Stakeholder View -- showing what is broken, where it is, and how fast it is being fixed without exposing raw tables
 CREATE OR REPLACE VIEW Stakeholder_Infrastructure_Dashboard AS
 SELECT 
     iu.infr_id,
