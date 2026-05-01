@@ -53,7 +53,6 @@
 --   outage is linked to a location
 --   trigger runs automatically
 --   users in the affected district are notified
-
 -- Later, when the outage status is updated to resolved
 --   resolved outage trigger runs automatically
 --   affected district is found
@@ -149,8 +148,7 @@ DROP TRIGGER IF EXISTS trigger_notify_users_when_active_outage_location_added ON
 
 CREATE TRIGGER trigger_notify_users_when_active_outage_location_added
 AFTER INSERT ON LocationOutage
-FOR EACH ROW
-EXECUTE FUNCTION notify_users_when_active_outage_location_added();
+FOR EACH ROW EXECUTE FUNCTION notify_users_when_active_outage_location_added();
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
@@ -183,15 +181,9 @@ BEGIN
         LOOP
             RAISE NOTICE
                 'Notification sent to user_id %: Dear % %, the outage in your district is resolved now. Email: %, Phone: %',
-                user_record.user_id,
-                user_record.f_name,
-                user_record.l_name,
-                user_record.email,
-                user_record.phone;
+                user_record.user_id, user_record.f_name, user_record.l_name, user_record.email, user_record.phone;
         END LOOP;
-
     END IF;
-
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -202,8 +194,7 @@ DROP TRIGGER IF EXISTS trigger_notify_users_when_outage_is_resolved ON Outage;
 
 CREATE TRIGGER trigger_notify_users_when_outage_is_resolved
 AFTER UPDATE OF status ON Outage
-FOR EACH ROW
-EXECUTE FUNCTION notify_users_when_outage_is_resolved();
+FOR EACH ROW EXECUTE FUNCTION notify_users_when_outage_is_resolved();
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
