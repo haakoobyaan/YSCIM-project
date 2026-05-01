@@ -256,26 +256,7 @@ FROM generate_infrastructure_health_report();
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
--- PROCEDURE: Generate Monthly Bills (Batch Processing)
--- At the end of the month, automatically generate a flat utility 
--- fee for all active citizens based on their registered location.
-CREATE OR REPLACE PROCEDURE generate_monthly_bills()
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    INSERT INTO Bill (amount, due_date, status, user_id, utility_id)
-    SELECT 
-        15000.00 AS amount, -- Standard base rate in AMD
-        CURRENT_DATE + INTERVAL '30 days' AS due_date,
-        'unpaid' AS status,
-        u.user_id,
-        1 AS utility_id -- 1 = Electricity
-    FROM Users u
-    WHERE u.role_id = 1; -- Only charge standard citizens
-    
-    RAISE NOTICE 'Monthly utility bills successfully generated for all citizens.';
-END;
-$$;
+ 
 
 
 
@@ -285,21 +266,4 @@ $$;
 
 
 
-
-
---<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
-
-CREATE OR REPLACE FUNCTION mark_overdue_bills()
-RETURNS TRIGGER LANGUAGE plpgsql AS $$
-BEGIN
-    -- If the bill is unpaid and the due date has already passed, force overdue
-    IF NEW.status = 'unpaid' AND NEW.due_date < CURRENT_DATE THEN
-        NEW.status := 'overdue';
-    END IF;
-    RETURN NEW;
-END;
-$$;
-
-CREATE TRIGGER trg_bill_overdue
-BEFORE INSERT OR UPDATE OF status, due_date ON Bill
-FOR EACH ROW EXECUTE FUNCTION mark_overdue_bills();
+ 
