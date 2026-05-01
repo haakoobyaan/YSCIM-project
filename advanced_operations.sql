@@ -67,54 +67,92 @@ WHERE user_id = 15 AND status = 'unpaid';
 -- STORED PROCEDURES (Transactions & Concurrency Control)
  
 
--- PROCEDURE 1: Complete Incident Resolution (With Transaction & Concurrency)
--- When a repair is done, this safely closes the incident, frees up 
--- the emergency unit, and logs the history.
+----------------------------------------------------------------
 
-CREATE OR REPLACE PROCEDURE resolve_incident_safely(
-    p_incident_id INT, 
-    p_action_taken TEXT
-)
-LANGUAGE plpgsql
-AS $$
+-- Complete Incident Resolution
+-- Safely resolves an incident, completes the related maintenance request, frees the emergency unit, and records maintenance history.
+-- Transaction: All updates happen together. If one part fails, the transaction can be rolled back.
+-- Concurrency: FOR UPDATE locks the incident row so two users cannot resolve the same incident at the same time.
+
+CREATE OR REPLACE PROCEDURE complete_incident_resolution( p_incident_id INT, p_action_taken TEXT) AS $$
 DECLARE
     v_unit_id INT;
+    v_request_id INT;
+    v_incident_status VARCHAR(50);
 BEGIN
-    -- CONCURRENCY CONTROL: Lock the incident row so no other dispatcher can edit it at the same time
-    SELECT unit_id INTO v_unit_id 
-    FROM Incident 
-    WHERE incident_id = p_incident_id 
-    FOR UPDATE; 
+    -- Lock the incident row and get its current status and assigned unit
+    SELECT status, unit_id
+    INTO v_incident_status, v_unit_id
+    FROM Incident
+    WHERE incident_id = p_incident_id
+    FOR UPDATE;
 
+    -- Stop if the incident does not exist
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Incident % does not exist.', p_incident_id;
+        RAISE EXCEPTION 'Incident % not found', p_incident_id;
     END IF;
 
-    -- Update the incident to resolved
-    UPDATE Incident 
-    SET status = 'resolved', resolved_at = NOW() 
+    -- Stop if the incident is already resolved
+    IF v_incident_status = 'resolved' THEN
+        RAISE EXCEPTION 'Incident % is already resolved', p_incident_id;
+    END IF;
+
+    -- Find the maintenance request connected to this incident
+    SELECT request_id
+    INTO v_request_id
+    FROM InfrUnit_MaintRequest_Incident
+    WHERE incident_id = p_incident_id
+    LIMIT 1;
+
+    -- Stop if there is no related maintenance request
+    IF v_request_id IS NULL THEN
+        RAISE EXCEPTION 'No maintenance request linked to incident %', p_incident_id;
+    END IF;
+
+    -- Mark the incident as resolved
+    UPDATE Incident
+    SET status = 'resolved',
+        resolved_at = NOW()
     WHERE incident_id = p_incident_id;
 
-    -- Free up the emergency unit so they can take new calls
-    IF v_unit_id IS NOT NULL THEN
-        UPDATE EmergencyUnit 
-        SET status = 'available' 
-        WHERE unit_id = v_unit_id;
-    END IF;
+    -- Mark the maintenance request as completed
+    UPDATE MaintenanceRequest
+    SET status = 'completed'
+    WHERE request_id = v_request_id;
 
-    -- Log the action into Maintenance History (using a dummy request_id for demonstration)
-    INSERT INTO MaintenanceHistory (action_taken, timestamp, request_id)
-    VALUES (p_action_taken, NOW(), (SELECT MAX(request_id) FROM MaintenanceRequest));
+    -- Resolve related outage, if one exists for this request
+    UPDATE Outage
+    SET status = 'resolved',
+        end_time = NOW()
+    WHERE request_id = v_request_id
+      AND status = 'active';
 
-    -- TRANSACTION MANAGEMENT: If everything above succeeds, it automatically commits.
-EXCEPTION
-    WHEN OTHERS THEN
-        -- If ANY error happens (e.g., database crash), roll back all changes safely!
-        RAISE NOTICE 'Transaction Failed. Rolling back changes. Error: %', SQLERRM;
-        ROLLBACK;
+    -- Free the emergency unit, if the incident had one assigned
+    UPDATE EmergencyUnit
+    SET status = 'available'
+    WHERE unit_id = v_unit_id;
+
+    -- Insert a maintenance history record
+    INSERT INTO MaintenanceHistory(action_taken, timestamp, request_id)
+    VALUES (p_action_taken, NOW(), v_request_id);
+
+    RAISE NOTICE 'Incident %, request %, and emergency unit % completed successfully',
+        p_incident_id, v_request_id, v_unit_id;
 END;
-$$;
+$$ LANGUAGE plpgsql;
 
+
+BEGIN;
+CALL complete_incident_resolution(67,'Repair completed and infrastructure restored.');
+-- If the CALL succeeds:
+COMMIT;
+
+-- If the CALL fails, run:
+-- ROLLBACK;
+
+-- NOTICE:  Incident 67, request 519, and emergency unit 346 completed successfully
+
+----------------------------------------------------------------
 
 -- PROCEDURE 2: Generate Monthly Bills (Batch Processing)
 -- At the end of the month, automatically generate a flat utility 
