@@ -1,4 +1,11 @@
- --- Analytical Tasks ---
+-- IN THIS FILE YOU WILL FIND:
+-- 1. Analytics
+-- 2. 3 types of Joins
+-- 3. 3 types of subqueries 
+
+ 
+
+--- Analytical Tasks ---
 
  
 -- 1: Infrastructure Vulnerability  
@@ -67,6 +74,7 @@ LIMIT 10;
 
 
 ----------------------------------------------------------------------------------------------
+
 ---  JOIN SPECIFICATIONS (3 Different Types of Joins) ---
  
 
@@ -138,21 +146,6 @@ WHERE sd1.timestamp = (
 ) OR sd1.timestamp IS NULL
 ORDER BY s.sensor_id ASC;
 
-
--- 2. EXISTS SUBQUERY: Active Outage Alert Routing (USED IN A TRIGGER'S FUNCTION)
--- Finds all user emails who live in a district currently experiencing an outage.
-SELECT 
-    u.f_name, 
-    u.l_name, 
-    u.email
-FROM Users u
-WHERE EXISTS (
-    SELECT 1 
-    FROM LocationOutage lo
-    JOIN Outage o ON lo.outage_id = o.outage_id
-    WHERE lo.location_id = u.location_id 
-    AND o.status = 'active'
-);
 
 -- 2. EXISTS SUBQUERY
 -- Finds user-reported incidents that have remained unresolved for more than 7 days, and checks whether the same infrastructure unit later experienced an outage.
