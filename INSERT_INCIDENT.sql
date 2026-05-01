@@ -220,12 +220,6 @@ BEGIN
     RAISE NOTICE 'Incident %, request %, and emergency unit % completed successfully',
         p_incident_id, v_request_id, v_unit_id;
 
--- TRANSACTION MANAGEMENT: If everything above succeeds, it automatically commits.
-EXCEPTION
-    WHEN OTHERS THEN
-        -- If ANY error happens (e.g., database crash), roll back all changes safely!
-        RAISE NOTICE 'Transaction Failed. Rolling back changes. Error: %', SQLERRM;
-        ROLLBACK;
 END;
 $$ LANGUAGE plpgsql;
 
