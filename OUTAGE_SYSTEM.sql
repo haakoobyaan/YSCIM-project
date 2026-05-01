@@ -1,4 +1,7 @@
- 
+--------------------
+-- OUTAGE SYSTEM  --
+--------------------
+
 CREATE OR REPLACE FUNCTION insert_sensor_data_with_location(p_value NUMERIC, p_sensor_id INT, p_location_id INT)
 RETURNS INT AS $$
 DECLARE
