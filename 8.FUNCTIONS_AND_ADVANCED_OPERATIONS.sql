@@ -252,20 +252,6 @@ UPDATE Outage
 SET status = 'resolved'
 WHERE outage_id = 17;
 
---<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
-
-CREATE OR REPLACE FUNCTION map_incident_to_unit_type(p_incident_type VARCHAR)
-RETURNS VARCHAR
-AS $$
-BEGIN
-    RETURN CASE
-        WHEN p_incident_type = 'fire_alarm' THEN 'fire'
-        WHEN p_incident_type IN ('power_outage', 'sensor_failure', 'network_failure', 'water_leak') THEN 'utility'
-        WHEN p_incident_type = 'equipment_damage' THEN 'road_repair'
-        ELSE 'police'
-    END;
-END;
-$$ LANGUAGE plpgsql;
 
 
 
@@ -298,6 +284,19 @@ $$ LANGUAGE plpgsql;
    -- 5. The dispatched Emergency Unit is returned to 'available' status.
    -- 6. The final repair notes are permanently saved into MaintenanceHistory.
 -- ============================================================================================== 
+
+CREATE OR REPLACE FUNCTION map_incident_to_unit_type(p_incident_type VARCHAR)
+RETURNS VARCHAR
+AS $$
+BEGIN
+    RETURN CASE
+        WHEN p_incident_type = 'fire_alarm' THEN 'fire'
+        WHEN p_incident_type IN ('power_outage', 'sensor_failure', 'network_failure', 'water_leak') THEN 'utility'
+        WHEN p_incident_type = 'equipment_damage' THEN 'road_repair'
+        ELSE 'police'
+    END;
+END;
+$$ LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION find_closest_unit(p_incident_id INT)
 RETURNS TABLE (
