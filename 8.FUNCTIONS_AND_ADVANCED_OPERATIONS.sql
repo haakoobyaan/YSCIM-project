@@ -283,7 +283,7 @@ $$ LANGUAGE plpgsql;
 
    -- PHASE 1: AUTOMATED DISPATCH (Trigger: trg_after_incident_insert)
    -- ----------------------------------------------------------------------------------------------
-   -- 1. A citizen or sensor inserts a new Incident (linked to a Location and Infrastructure).
+   -- 1. A citizen inserts a new Incident (linked to a Location and Infrastructure).
    -- 2. The trigger instantly creates a 'pending' MaintenanceRequest.
    -- 3. It connects the Incident, Infrastructure, and Request in the junction table.
    -- 4. It runs the Haversine formula(we found this on internet, to be able to work with coordinates) to find the closest 'available' Emergency Unit.
