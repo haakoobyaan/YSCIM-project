@@ -48,7 +48,7 @@ FROM generate_infrastructure_health_report();
 
 
 
---<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 --------------------
 -- OUTAGE SYSTEM  --
@@ -252,13 +252,7 @@ UPDATE Outage
 SET status = 'resolved'
 WHERE outage_id = 17;
 
-
-
-
-
-
-
--- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 ----------------------------------------
 -- THE SMART CITY INCIDENT LIFECYCLE  --
@@ -297,6 +291,8 @@ BEGIN
     END;
 END;
 $$ LANGUAGE plpgsql;
+
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 CREATE OR REPLACE FUNCTION find_closest_unit(p_incident_id INT)
 RETURNS TABLE (
@@ -343,10 +339,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
-
--- 3) Main workflow:
---    create request -> assign closest unit 
 CREATE OR REPLACE FUNCTION process_new_incident(p_incident_id INT)
 RETURNS VOID
 AS $$
@@ -360,7 +354,7 @@ DECLARE
     v_incident_status VARCHAR(50);
     v_infr_id INT;
 BEGIN
-    -- Lock incident and read the needed values
+    
     SELECT status, infr_id
     INTO v_incident_status, v_infr_id
     FROM Incident
@@ -379,18 +373,18 @@ BEGIN
         RAISE EXCEPTION 'Incident % is not linked to any infrastructure unit', p_incident_id;
     END IF;
 
-    -- Create exactly one maintenance request
+    
     INSERT INTO MaintenanceRequest (reported_issue, status)
     SELECT type, 'pending'
     FROM Incident
     WHERE incident_id = p_incident_id
     RETURNING request_id INTO v_request_id;
 
-    -- Link request + infrastructure + incident
+    
     INSERT INTO InfrUnit_MaintRequest_Incident (request_id, infr_id, incident_id)
     VALUES (v_request_id, v_infr_id, p_incident_id);
 
-    -- Find the nearest matching emergency unit
+    
     SELECT unit_id, unit_name, assigned_type, distance_km
     INTO v_unit_id, v_unit_name, v_unit_type, v_distance
     FROM find_closest_unit(p_incident_id);
@@ -399,12 +393,12 @@ BEGIN
         RAISE EXCEPTION 'No available emergency unit found for incident %', p_incident_id;
     END IF;
 
-    -- Dispatch unit
+    
     UPDATE EmergencyUnit
     SET status = 'dispatched'
     WHERE unit_id = v_unit_id;
 
-    -- Assign unit to incident
+    
     UPDATE Incident
     SET unit_id = v_unit_id
     WHERE incident_id = p_incident_id;
@@ -415,8 +409,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
--- 4) Trigger function: automatically run after a new incident is inserted
 CREATE OR REPLACE FUNCTION trg_after_incident_insert()
 RETURNS trigger
 AS $$
@@ -426,6 +420,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
 DROP TRIGGER IF EXISTS after_incident_insert_process ON Incident;
 
 CREATE TRIGGER after_incident_insert_process
@@ -434,8 +430,9 @@ FOR EACH ROW
 EXECUTE FUNCTION trg_after_incident_insert();
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
- 
--- Incident Resolution
+----------------------------------------
+-- INCIDENT RESOLUTION  --
+----------------------------------------
 -- Safely resolves an incident, completes the related maintenance request, frees the emergency unit, and records maintenance history.
 -- Transaction: All updates happen together. If one part fails, the transaction can be rolled back.
 -- Concurrency: FOR UPDATE locks the incident row so two users cannot resolve the same incident at the same time.
@@ -446,59 +443,59 @@ DECLARE
     v_request_id INT;
     v_incident_status VARCHAR(50);
 BEGIN
-    -- Lock the incident row and get its current status and assigned unit
+    
     SELECT status, unit_id
     INTO v_incident_status, v_unit_id
     FROM Incident
     WHERE incident_id = p_incident_id
     FOR UPDATE;
 
-    -- Stop if the incident does not exist
+    
     IF NOT FOUND THEN
         RAISE EXCEPTION 'Incident % not found', p_incident_id;
     END IF;
 
-    -- Stop if the incident is already resolved
+    
     IF v_incident_status = 'resolved' THEN
         RAISE EXCEPTION 'Incident % is already resolved', p_incident_id;
     END IF;
 
-    -- Find the maintenance request connected to this incident
+    
     SELECT request_id
     INTO v_request_id
     FROM InfrUnit_MaintRequest_Incident
     WHERE incident_id = p_incident_id
     LIMIT 1;
 
-    -- Stop if there is no related maintenance request
+    
     IF v_request_id IS NULL THEN
         RAISE EXCEPTION 'No maintenance request linked to incident %', p_incident_id;
     END IF;
 
-    -- Mark the incident as resolved
+    
     UPDATE Incident
     SET status = 'resolved',
         resolved_at = NOW()
     WHERE incident_id = p_incident_id;
 
-    -- Mark the maintenance request as completed
+    
     UPDATE MaintenanceRequest
     SET status = 'completed'
     WHERE request_id = v_request_id;
 
-    -- Resolve related outage, if one exists for this request
+
     UPDATE Outage
     SET status = 'resolved',
         end_time = NOW()
     WHERE request_id = v_request_id
       AND status = 'active';
 
-    -- Free the emergency unit, if the incident had one assigned
+
     UPDATE EmergencyUnit
     SET status = 'available'
     WHERE unit_id = v_unit_id;
 
-    -- Insert a maintenance history record
+
     INSERT INTO MaintenanceHistory(action_taken, timestamp, request_id)
     VALUES (p_action_taken, NOW(), v_request_id);
 
@@ -518,10 +515,6 @@ COMMIT;
 -- ROLLBACK;
 
 -- NOTICE:  Incident 67, request 519, and emergency unit 346 completed successfully
-
-
-
-
 
 -- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
@@ -587,18 +580,11 @@ SELECT *
 FROM Bill
 WHERE user_id = 15 AND status = 'unpaid';
 
-
-
-
-
-
-
 -- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 ----------------------------------------
 --VIEW --
 ----------------------------------------
-
 
 --User View--
 CREATE OR REPLACE VIEW citizen_view AS
@@ -650,7 +636,6 @@ LEFT JOIN Incident my_i
 
 WHERE u.user_id = 1 AND o.status = 'active' AND i.status = 'open';
 
-
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 -- Stakeholder View -- showing what is broken, where it is, and how fast it is being fixed without exposing raw tables
@@ -660,23 +645,22 @@ SELECT
     iu.type AS infrastructure_type,
     l.district,
     
-    -- 1. INCIDENT MONITORING
+    -- 1. Incident Monitoring
     i.incident_id,
     i.type AS incident_type,
     i.status AS incident_status,
     
-    -- 2. MAINTENANCE & ASSIGNMENTS
+    -- 2. Maintenance & Assignments
     mr.request_id,
     mr.reported_issue,
     mr.status AS maintenance_status,
     eu.name AS assigned_unit,
     
-    -- 3. OUTAGE & SERVICE IMPACT
+    -- 3. Outage & Service Impact
     o.status AS outage_status,
     o.start_time AS outage_start,
     
-    -- 4. SENSOR DATA & ABNORMALITY DETECTION
-    -- We use a CASE statement to flag readings higher than a threshold (e.g., > 100)
+    -- 4. Sensor Data & Abnormality Detection 
     sd.value AS current_reading,
     CASE 
         WHEN sd.value > 100 THEN 'CRITICAL: High Reading'
@@ -684,24 +668,22 @@ SELECT
         ELSE 'Normal'
     END AS sensor_health_status,
     
-    -- 5. PERFORMANCE METRICS (Resolution Delays)
-    -- Calculates how long an incident took to resolve, or how long it's been open
+    -- 5. Performance Metrics
     COALESCE(
         AGE(i.resolved_at, i.created_at), 
         AGE(NOW(), i.created_at)
     ) AS response_duration
 
 FROM InfrastructureUnit iu
-JOIN Location l ON iu.infr_id = l.location_id -- Link to geography
-LEFT JOIN Incident i ON iu.infr_id = i.infr_id -- Show incidents even if none exist
-LEFT JOIN EmergencyUnit eu ON i.unit_id = eu.unit_id -- Find the assigned team
-LEFT JOIN InfrUnit_MaintRequest_Incident junc ON i.incident_id = junc.incident_id -- Bridge to maintenance
-LEFT JOIN MaintenanceRequest mr ON junc.request_id = mr.request_id -- Maintenance details
-LEFT JOIN Outage o ON iu.infr_id = o.infr_id -- Outage status
-LEFT JOIN Sensor s ON iu.infr_id = s.infr_id -- Linked sensors
-LEFT JOIN SensorData sd ON s.sensor_id = sd.sensor_id -- Latest sensor reading
+JOIN Location l ON iu.infr_id = l.location_id 
+LEFT JOIN Incident i ON iu.infr_id = i.infr_id 
+LEFT JOIN EmergencyUnit eu ON i.unit_id = eu.unit_id 
+LEFT JOIN InfrUnit_MaintRequest_Incident junc ON i.incident_id = junc.incident_id 
+LEFT JOIN MaintenanceRequest mr ON junc.request_id = mr.request_id 
+LEFT JOIN Outage o ON iu.infr_id = o.infr_id 
+LEFT JOIN Sensor s ON iu.infr_id = s.infr_id 
+LEFT JOIN SensorData sd ON s.sensor_id = sd.sensor_id 
 
--- This ensures we only see the MOST RECENT sensor reading in the view
 WHERE sd.timestamp = (
     SELECT MAX(timestamp) 
     FROM SensorData 
