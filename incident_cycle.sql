@@ -62,41 +62,10 @@ $$;
 
 
 
-CREATE OR REPLACE FUNCTION trg_create_maintenance_request_for_incident()
-RETURNS trigger
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_request_id INT;
-BEGIN
-    -- Only create a maintenance request if the incident is tied to infrastructure
-    IF NEW.infr_id IS NULL THEN
-        RETURN NEW;
-    END IF;
-
-    INSERT INTO MaintenanceRequest (reported_issue, status)
-    VALUES (NEW.type, 'pending')
-    RETURNING request_id INTO v_request_id;
-
-    INSERT INTO InfrUnit_MaintRequest_Incident (request_id, infr_id, incident_id)
-    VALUES (v_request_id, NEW.infr_id, NEW.incident_id);
-
-    RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS after_incident_insert_create_request ON Incident;
-
-CREATE TRIGGER after_incident_insert_create_request
-AFTER INSERT ON Incident
-FOR EACH ROW
-EXECUTE FUNCTION trg_create_maintenance_request_for_incident();
-
-
-CREATE OR REPLACE PROCEDURE resolve_incident_with_nearest_unit(
-    p_incident_id INT,
-    p_action_taken TEXT
-)
+-- 3) Main workflow:
+--    create request -> assign closest unit -> resolve incident -> complete request
+CREATE OR REPLACE FUNCTION process_new_incident(p_incident_id INT)
+RETURNS VOID
 LANGUAGE plpgsql
 AS $$
 DECLARE
@@ -104,12 +73,14 @@ DECLARE
     v_unit_name VARCHAR;
     v_unit_type VARCHAR;
     v_distance NUMERIC;
+
     v_request_id INT;
     v_incident_status VARCHAR(50);
+    v_infr_id INT;
 BEGIN
-    -- Lock incident row
-    SELECT status
-    INTO v_incident_status
+    -- Lock incident and read the needed values
+    SELECT status, infr_id
+    INTO v_incident_status, v_infr_id
     FROM Incident
     WHERE incident_id = p_incident_id
     FOR UPDATE;
@@ -122,7 +93,22 @@ BEGIN
         RAISE EXCEPTION 'Incident % is already resolved', p_incident_id;
     END IF;
 
-    -- Find nearest matching emergency unit
+    IF v_infr_id IS NULL THEN
+        RAISE EXCEPTION 'Incident % is not linked to any infrastructure unit', p_incident_id;
+    END IF;
+
+    -- Create exactly one maintenance request
+    INSERT INTO MaintenanceRequest (reported_issue, status)
+    SELECT type, 'pending'
+    FROM Incident
+    WHERE incident_id = p_incident_id
+    RETURNING request_id INTO v_request_id;
+
+    -- Link request + infrastructure + incident
+    INSERT INTO InfrUnit_MaintRequest_Incident (request_id, infr_id, incident_id)
+    VALUES (v_request_id, v_infr_id, p_incident_id);
+
+    -- Find the nearest matching emergency unit
     SELECT unit_id, unit_name, assigned_type, distance_km
     INTO v_unit_id, v_unit_name, v_unit_type, v_distance
     FROM find_closest_unit(p_incident_id);
@@ -131,54 +117,64 @@ BEGIN
         RAISE EXCEPTION 'No available emergency unit found for incident %', p_incident_id;
     END IF;
 
-    -- Mark the unit as dispatched
+    -- Dispatch unit
     UPDATE EmergencyUnit
     SET status = 'dispatched'
     WHERE unit_id = v_unit_id;
 
     -- Assign unit to incident
     UPDATE Incident
-    SET unit_id = v_unit_id,
-        status = 'resolved',
+    SET unit_id = v_unit_id
+    WHERE incident_id = p_incident_id;
+
+    -- Resolve the incident
+    UPDATE Incident
+    SET status = 'resolved',
         resolved_at = NOW()
     WHERE incident_id = p_incident_id;
 
-    -- Find linked maintenance request
-    SELECT request_id
-    INTO v_request_id
-    FROM InfrUnit_MaintRequest_Incident
-    WHERE incident_id = p_incident_id
-    LIMIT 1;
+    -- Complete maintenance request
+    UPDATE MaintenanceRequest
+    SET status = 'completed'
+    WHERE request_id = v_request_id;
 
-    -- Complete request if it exists
-    IF v_request_id IS NOT NULL THEN
-        UPDATE MaintenanceRequest
-        SET status = 'completed'
-        WHERE request_id = v_request_id;
+    -- Resolve any linked outage
+    UPDATE Outage
+    SET status = 'resolved',
+        end_time = NOW()
+    WHERE request_id = v_request_id
+      AND status = 'active';
 
-        UPDATE Outage
-        SET status = 'resolved',
-            end_time = NOW()
-        WHERE request_id = v_request_id
-          AND status = 'active';
+    -- Log maintenance history
+    INSERT INTO MaintenanceHistory (action_taken, timestamp, request_id)
+    VALUES ('Incident handled by assigned emergency unit and resolved.', NOW(), v_request_id);
 
-        INSERT INTO MaintenanceHistory (action_taken, timestamp, request_id)
-        VALUES (p_action_taken, NOW(), v_request_id);
-    END IF;
-
-    -- Free the emergency unit
+    -- Free the unit again
     UPDATE EmergencyUnit
     SET status = 'available'
     WHERE unit_id = v_unit_id;
 
-    RAISE NOTICE 'Incident % resolved by unit % (%), distance % km',
-        p_incident_id, v_unit_id, v_unit_type, v_distance;
+    RAISE NOTICE
+        'Incident % assigned to unit % (%), distance % km, request % completed',
+        p_incident_id, v_unit_id, v_unit_type, v_distance, v_request_id;
 END;
 $$;
 
 
+-- 4) Trigger function: automatically run after a new incident is inserted
+CREATE OR REPLACE FUNCTION trg_after_incident_insert()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    PERFORM process_new_incident(NEW.incident_id);
+    RETURN NEW;
+END;
+$$;
 
+DROP TRIGGER IF EXISTS after_incident_insert_process ON Incident;
 
-BEGIN;
-CALL resolve_incident_with_nearest_unit(67, 'Repair completed and infrastructure restored.');
-COMMIT;
+CREATE TRIGGER after_incident_insert_process
+AFTER INSERT ON Incident
+FOR EACH ROW
+EXECUTE FUNCTION trg_after_incident_insert();
