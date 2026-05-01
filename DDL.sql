@@ -47,6 +47,8 @@ CREATE TABLE Users (
                     REFERENCES Location(location_id)
                     ON DELETE SET NULL
 );
+ALTER TABLE Users 
+ALTER COLUMN role_id SET DEFAULT 1;
 
 CREATE TABLE InfrastructureUnit (
     infr_id     SERIAL          PRIMARY KEY,
