@@ -136,6 +136,8 @@ CREATE TABLE MaintenanceRequest (
                         CHECK (status IN ('pending', 'in_progress', 'completed'))
 );
 
+ALTER TABLE MaintenanceRequest ADD unit_id INT REFERENCES EmergencyUnit(unit_id) ON DELETE SET NULL
+
 CREATE TABLE Outage (
     outage_id   SERIAL          PRIMARY KEY,
     status      VARCHAR(50)     NOT NULL DEFAULT 'active'
