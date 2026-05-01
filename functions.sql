@@ -1,32 +1,47 @@
---1: Find Nearest Emergency Unit (Using Spherical Trigonometry, this is a cool thing we can use for calculations, as we have coordinate system)
 -- =================================================================================
--- Description: Takes an incident's location and required emergency type, calculates 
--- the exact distance in Kilometers to all available units using the Haversine formula, 
--- and returns the closest one.
+-- ADVANCED FUNCTION 1 (UPGRADED): Autonomous Smart GPS Dispatcher
+-- =================================================================================
+-- Description: Takes ONLY an Incident ID. It automatically determines the incident's 
+-- location and type, maps it to the correct emergency unit category, and calculates 
+-- the exact distance to find the absolute closest available unit.
 
-CREATE OR REPLACE FUNCTION get_closest_emergency_unit(
-    p_incident_location_id INT, 
-    p_required_type VARCHAR
-)
--- Notice this function RETURNS A TABLE (This is a massive flex in SQL!)
-RETURNS TABLE (unit_id INT, unit_name VARCHAR, distance_km NUMERIC) 
+CREATE OR REPLACE FUNCTION find_closest_unit(p_incident_id INT)
+RETURNS TABLE (
+    unit_id INT, 
+    unit_name VARCHAR, 
+    assigned_type VARCHAR, 
+    distance_km NUMERIC
+) 
 LANGUAGE plpgsql
 AS $$
 DECLARE
     v_inc_lat DECIMAL(9,6);
     v_inc_lon DECIMAL(9,6);
+    v_incident_type VARCHAR;
+    v_required_unit_type VARCHAR;
 BEGIN
-    -- Step 1: Find the exact Latitude and Longitude of the reported Incident
-    SELECT latitude, longitude INTO v_inc_lat, v_inc_lon
-    FROM Location 
-    WHERE location_id = p_incident_location_id;
+    -- Step 1: Look up the exact Latitude, Longitude, and Type of the reported Incident
+    SELECT l.latitude, l.longitude, i.type 
+    INTO v_inc_lat, v_inc_lon, v_incident_type
+    FROM Incident i
+    JOIN Location l ON i.location_id = l.location_id
+    WHERE i.incident_id = p_incident_id;
 
-    -- Step 2: Calculate the distance to all available units of the required type
+    -- Step 2: AI-like Mapping Logic 
+    -- Maps the random incident description to the strict Emergency Unit categories
+    v_required_unit_type := CASE 
+		WHEN v_incident_type = 'fire_alarm' THEN 'fire'
+	    WHEN v_incident_type IN ('power_outage', 'sensor_failure', 'network_failure', 'water_leak') THEN 'utility'
+	    WHEN v_incident_type = 'equipment_damage' THEN 'road_repair'
+	    ELSE 'police'
+    END; 
+
+    -- Step 3: Run the Haversine Formula against only the correctly matched units
     RETURN QUERY 
     SELECT 
         eu.unit_id,
         eu.name,
-        -- The Haversine Formula (Calculates distance on a sphere in Kilometers)
+        eu.type AS assigned_type, -- Show the dispatcher what type of unit we picked!
         (6371 * acos(
             cos(radians(v_inc_lat)) * cos(radians(l.latitude)) * 
             cos(radians(l.longitude) - radians(v_inc_lon)) + 
@@ -35,13 +50,11 @@ BEGIN
     FROM EmergencyUnit eu
     JOIN Location l ON eu.location_id = l.location_id
     WHERE eu.status = 'available' 
-      AND eu.type = p_required_type
+      AND eu.type = v_required_unit_type
     ORDER BY distance_km ASC
-    LIMIT 1; -- Only return the absolute closest one!
+    LIMIT 1; -- Return only the closest one
 END;
 $$;
-
-
 -- =================================================================================
 -- 2: Dynamic Infrastructure Health Grader (NOT SURE ABOUT THIS ONE)
 -- =================================================================================
