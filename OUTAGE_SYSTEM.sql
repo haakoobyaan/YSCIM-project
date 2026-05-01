@@ -2,6 +2,46 @@
 -- OUTAGE SYSTEM  --
 --------------------
 
+-- This system automatically records sensor data, detects abnormal sensor values,
+-- creates outages, links outages to locations, and notifies users in the affected district.
+
+-- FUNCTIONS
+
+-- 1. insert_sensor_data_with_location(p_value, p_sensor_id, p_location_id)
+--      Inserts a new sensor reading into SensorData.
+--      Checks if the sensor value is abnormal.
+--      If value <= 0, it automatically creates an active outage.
+--      Returns the new SensorData ID.
+
+-- 2. create_outage_with_location(p_location_id, p_status)
+--      Creates a new outage in the Outage table.
+--      Connects the outage to a location through LocationOutage.
+--      Returns the new outage ID.
+
+-- 3. notify_users_when_active_outage_location_added()
+--      Runs automatically after a new LocationOutage row is inserted.
+--      Checks whether the outage status is active.
+--      Finds the district of the affected location.
+--      Sends/prints notifications for all users in that district.
+
+-- TRIGGER
+
+-- trg_notify_users_when_active_outage_location_added
+--      Runs AFTER INSERT on LocationOutage.
+--      Calls notify_users_when_active_outage_location_added().
+--      Automatically notifies users when an active outage is assigned to a location.
+
+-- SUMMARY OF THE CYCLE
+
+-- Sensor data is inserted
+--   abnormal value is detected
+--   active outage is created
+--   outage is linked to a location
+--   trigger runs automatically
+--   users in the affected district are notified
+
+ 
+
 CREATE OR REPLACE FUNCTION insert_sensor_data_with_location(p_value NUMERIC, p_sensor_id INT, p_location_id INT)
 RETURNS INT AS $$
 DECLARE
@@ -49,39 +89,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
-
-
--- TRIGGER 
--- New outage is inserted into Outage
--- Generated outage_id is saved
--- New row is inserted into LocationOutage
--- Trigger runs automatically
--- Trigger checks if outage status is active
--- System finds the affected district
--- System prints notifications for all users in that district
-    
-
-CREATE OR REPLACE FUNCTION create_outage_with_location(p_location_id INT, p_status TEXT)
-RETURNS INT AS $$
-DECLARE
-    new_outage_id INT;
-BEGIN
-    INSERT INTO Outage (status) VALUES (p_status)
-    RETURNING outage_id INTO new_outage_id;
-    INSERT INTO LocationOutage (location_id, outage_id)
-    VALUES (p_location_id, new_outage_id);
-
-    RAISE NOTICE 
-        'Outage % was created with status % and assigned to location %.',
-        new_outage_id,
-        p_status,
-        p_location_id;
-
-    RETURN new_outage_id;
-END;
-$$ LANGUAGE plpgsql;
  
-
 CREATE OR REPLACE FUNCTION notify_users_when_active_outage_location_added()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -116,15 +124,19 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
 DROP TRIGGER IF EXISTS trg_notify_users_when_active_outage_location_added ON LocationOutage;
 CREATE TRIGGER trg_notify_users_when_active_outage_location_added
 AFTER INSERT ON LocationOutage
 FOR EACH ROW
 EXECUTE FUNCTION notify_users_when_active_outage_location_added();
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
+-- TESTING 
 SELECT insert_sensor_data_with_location(-1, 1, 2);
 
- 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
  
