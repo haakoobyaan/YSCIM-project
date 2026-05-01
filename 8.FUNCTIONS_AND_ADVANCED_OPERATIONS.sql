@@ -8,7 +8,7 @@
 
 -- =================================================================================================================================================================== 
  
-CREATE OR REPLACE FUNCTION generate_infrastructure_health_report()
+CREATE OR REPLACE FUNCTION infrastructure_assesment()
 RETURNS TABLE (infr_id INT, type VARCHAR, penalty_score INT, health_grade VARCHAR) 
 AS $$
 BEGIN
@@ -42,7 +42,7 @@ $$ LANGUAGE plpgsql;
 
 
 SELECT * 
-FROM generate_infrastructure_health_report();
+FROM infrastructure_assesment();
 
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
