@@ -139,4 +139,58 @@ SELECT insert_sensor_data_with_location(-1, 1, 2);
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
+CREATE OR REPLACE FUNCTION notify_users_when_outage_is_resolved()
+RETURNS TRIGGER AS $$
+DECLARE
+    user_record RECORD;
+    affected_district_id VARCHAR(100);
+BEGIN
+    IF NEW.status = 'resolved'
+       AND OLD.status IS DISTINCT FROM NEW.status THEN
+
+        SELECT l.district
+        INTO affected_district_id
+        FROM LocationOutage lo
+        JOIN Location l ON lo.location_id = l.location_id
+        WHERE lo.outage_id = NEW.outage_id
+        LIMIT 1;
+
+        FOR user_record IN
+            SELECT u.user_id, u.f_name, u.l_name, u.email, u.phone
+            FROM Users u
+            JOIN Location l ON u.location_id = l.location_id
+            WHERE l.district = affected_district_id
+        LOOP
+            RAISE NOTICE
+                'Notification sent to user_id %: Dear % %, the outage in your district is resolved now. Email: %, Phone: %',
+                user_record.user_id,
+                user_record.f_name,
+                user_record.l_name,
+                user_record.email,
+                user_record.phone;
+        END LOOP;
+
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+DROP TRIGGER IF EXISTS trg_notify_users_when_outage_is_resolved ON Outage;
+
+CREATE TRIGGER trg_notify_users_when_outage_is_resolved
+AFTER UPDATE OF status ON Outage
+FOR EACH ROW
+EXECUTE FUNCTION notify_users_when_outage_is_resolved();
+
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+-- TESTING 
+UPDATE Outage
+SET status = 'resolved'
+WHERE outage_id = 17;
+
+
  
