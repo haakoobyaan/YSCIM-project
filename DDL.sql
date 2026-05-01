@@ -171,3 +171,70 @@ CREATE TABLE LocationOutage (
     outage_id INT REFERENCES outage(outage_id) ON DELETE CASCADE,
     PRIMARY KEY (location_id, outage_id)
 );
+
+
+
+
+ --- INDEX  ---
+-- This script compares query execution before and after creating indexes.
+-- DROP INDEX ensures the first EXPLAIN ANALYZE runs without indexes.
+-- After each index is created, the same query is tested again.
+-- The goal is to show reduced execution time and a better access path.
+
+-------------------------------------------
+
+DROP INDEX IF EXISTS idx_active_incidents;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Incident
+WHERE status IN ('open', 'in_progress');
+
+CREATE INDEX idx_active_incidents 
+ON Incident(status)
+WHERE status IN ('open', 'in_progress');
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Incident
+WHERE status IN ('open', 'in_progress');
+
+-------------------------------------------
+
+DROP INDEX IF EXISTS idx_sensordata_timestamp;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM SensorData
+ORDER BY timestamp DESC
+LIMIT 10;
+
+CREATE INDEX idx_sensordata_timestamp 
+ON SensorData(timestamp DESC);
+
+EXPLAIN ANALYZE
+SELECT *
+FROM SensorData
+ORDER BY timestamp DESC
+LIMIT 10;
+
+-------------------------------------------
+
+DROP INDEX IF EXISTS idx_bill_user_status;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Bill
+WHERE user_id = 15 AND status = 'unpaid';
+
+CREATE INDEX idx_bill_user_status 
+ON Bill(user_id, status);
+
+EXPLAIN ANALYZE
+SELECT *
+FROM Bill
+WHERE user_id = 15 AND status = 'unpaid';
+
+ 
+ 
+
