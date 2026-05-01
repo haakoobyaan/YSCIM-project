@@ -50,7 +50,7 @@ ORDER BY total_collected_amd DESC;
 
 
 -- 4: Sensors with Frequent Abnormalities
--- Identifies sensors that frequently report abnormal (value = zero) readings.
+-- Identifies sensors that frequently report abnormal (value <= zero) readings.
 -- Useful for detecting sensors with the most frequent abnormalities and prioritizing maintenance.
  
 SELECT 
@@ -59,7 +59,7 @@ SELECT
     COUNT(sd.data_id) AS abnormal_readings_count
 FROM Sensor s
 JOIN SensorData sd ON s.sensor_id = sd.sensor_id
-WHERE sd.value = 0
+WHERE sd.value <= 0
 GROUP BY s.sensor_id, s.sensor_type 
 ORDER BY abnormal_readings_count DESC
 LIMIT 10;
