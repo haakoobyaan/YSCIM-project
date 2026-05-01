@@ -1,0 +1,1001 @@
+name,type,status,location_id
+Utility Crew #1,utility,available,48
+Fire Truck #2,fire,dispatched,344
+Fire Truck #3,fire,available,909
+Fire Truck #4,fire,available,103
+Road Repair Team #5,road_repair,dispatched,787
+Police Car #6,police,available,228
+Fire Truck #7,fire,available,33
+Utility Crew #8,utility,available,454
+Utility Crew #9,utility,available,655
+Police Car #10,police,dispatched,486
+Police Car #11,police,available,202
+Ambulance #12,medical,available,787
+Ambulance #13,medical,available,905
+Utility Crew #14,utility,available,808
+Utility Crew #15,utility,available,90
+Fire Truck #16,fire,dispatched,961
+Police Car #17,police,available,57
+Police Car #18,police,available,834
+Fire Truck #19,fire,available,8
+Road Repair Team #20,road_repair,available,158
+Road Repair Team #21,road_repair,dispatched,780
+Road Repair Team #22,road_repair,available,232
+Road Repair Team #23,road_repair,available,122
+Ambulance #24,medical,available,8
+Ambulance #25,medical,available,382
+Road Repair Team #26,road_repair,offline,20
+Utility Crew #27,utility,dispatched,295
+Fire Truck #28,fire,offline,373
+Road Repair Team #29,road_repair,offline,814
+Utility Crew #30,utility,available,973
+Road Repair Team #31,road_repair,available,843
+Road Repair Team #32,road_repair,available,242
+Police Car #33,police,dispatched,470
+Utility Crew #34,utility,dispatched,381
+Police Car #35,police,offline,650
+Fire Truck #36,fire,available,240
+Fire Truck #37,fire,available,801
+Fire Truck #38,fire,offline,416
+Road Repair Team #39,road_repair,available,83
+Utility Crew #40,utility,available,221
+Police Car #41,police,dispatched,472
+Police Car #42,police,dispatched,231
+Fire Truck #43,fire,available,430
+Road Repair Team #44,road_repair,available,241
+Police Car #45,police,available,686
+Road Repair Team #46,road_repair,available,666
+Fire Truck #47,fire,available,694
+Police Car #48,police,offline,466
+Fire Truck #49,fire,available,369
+Police Car #50,police,available,102
+Utility Crew #51,utility,available,215
+Fire Truck #52,fire,available,906
+Police Car #53,police,available,499
+Utility Crew #54,utility,available,93
+Road Repair Team #55,road_repair,available,531
+Fire Truck #56,fire,available,155
+Ambulance #57,medical,offline,357
+Ambulance #58,medical,dispatched,676
+Ambulance #59,medical,available,848
+Ambulance #60,medical,available,813
+Road Repair Team #61,road_repair,available,864
+Road Repair Team #62,road_repair,dispatched,134
+Police Car #63,police,available,759
+Ambulance #64,medical,dispatched,891
+Utility Crew #65,utility,available,34
+Utility Crew #66,utility,dispatched,125
+Police Car #67,police,dispatched,614
+Police Car #68,police,available,284
+Road Repair Team #69,road_repair,available,814
+Ambulance #70,medical,dispatched,818
+Ambulance #71,medical,dispatched,130
+Police Car #72,police,available,109
+Utility Crew #73,utility,available,639
+Ambulance #74,medical,available,934
+Ambulance #75,medical,available,423
+Fire Truck #76,fire,dispatched,754
+Utility Crew #77,utility,dispatched,953
+Utility Crew #78,utility,available,459
+Road Repair Team #79,road_repair,available,302
+Police Car #80,police,dispatched,387
+Police Car #81,police,available,491
+Ambulance #82,medical,available,595
+Ambulance #83,medical,available,408
+Fire Truck #84,fire,available,347
+Fire Truck #85,fire,available,914
+Road Repair Team #86,road_repair,available,588
+Fire Truck #87,fire,dispatched,425
+Ambulance #88,medical,available,902
+Utility Crew #89,utility,offline,966
+Fire Truck #90,fire,available,839
+Ambulance #91,medical,available,729
+Fire Truck #92,fire,available,358
+Utility Crew #93,utility,available,23
+Ambulance #94,medical,available,531
+Fire Truck #95,fire,dispatched,503
+Road Repair Team #96,road_repair,available,458
+Ambulance #97,medical,available,213
+Road Repair Team #98,road_repair,available,370
+Road Repair Team #99,road_repair,offline,64
+Road Repair Team #100,road_repair,dispatched,224
+Ambulance #101,medical,available,194
+Ambulance #102,medical,dispatched,774
+Utility Crew #103,utility,offline,949
+Police Car #104,police,available,845
+Utility Crew #105,utility,dispatched,591
+Police Car #106,police,offline,408
+Police Car #107,police,offline,859
+Fire Truck #108,fire,offline,192
+Utility Crew #109,utility,dispatched,48
+Police Car #110,police,available,885
+Utility Crew #111,utility,offline,373
+Road Repair Team #112,road_repair,available,45
+Utility Crew #113,utility,offline,703
+Utility Crew #114,utility,available,252
+Police Car #115,police,available,129
+Utility Crew #116,utility,available,586
+Ambulance #117,medical,dispatched,737
+Police Car #118,police,available,968
+Fire Truck #119,fire,available,730
+Road Repair Team #120,road_repair,available,477
+Utility Crew #121,utility,available,86
+Police Car #122,police,dispatched,131
+Road Repair Team #123,road_repair,available,901
+Utility Crew #124,utility,offline,220
+Utility Crew #125,utility,offline,825
+Police Car #126,police,available,708
+Ambulance #127,medical,available,679
+Ambulance #128,medical,dispatched,37
+Ambulance #129,medical,dispatched,982
+Fire Truck #130,fire,available,401
+Utility Crew #131,utility,available,211
+Utility Crew #132,utility,dispatched,233
+Ambulance #133,medical,available,427
+Road Repair Team #134,road_repair,offline,462
+Ambulance #135,medical,dispatched,550
+Road Repair Team #136,road_repair,available,360
+Fire Truck #137,fire,dispatched,738
+Utility Crew #138,utility,available,797
+Road Repair Team #139,road_repair,available,216
+Police Car #140,police,available,334
+Ambulance #141,medical,dispatched,274
+Fire Truck #142,fire,available,408
+Ambulance #143,medical,offline,431
+Police Car #144,police,available,728
+Police Car #145,police,offline,345
+Utility Crew #146,utility,available,837
+Road Repair Team #147,road_repair,available,678
+Police Car #148,police,dispatched,163
+Utility Crew #149,utility,available,365
+Ambulance #150,medical,available,335
+Road Repair Team #151,road_repair,offline,645
+Police Car #152,police,available,950
+Police Car #153,police,available,561
+Road Repair Team #154,road_repair,available,644
+Ambulance #155,medical,available,268
+Ambulance #156,medical,dispatched,334
+Police Car #157,police,offline,408
+Ambulance #158,medical,dispatched,621
+Police Car #159,police,dispatched,790
+Police Car #160,police,dispatched,552
+Road Repair Team #161,road_repair,available,21
+Ambulance #162,medical,available,480
+Ambulance #163,medical,available,53
+Fire Truck #164,fire,available,318
+Police Car #165,police,available,594
+Police Car #166,police,available,972
+Fire Truck #167,fire,available,800
+Utility Crew #168,utility,available,939
+Police Car #169,police,dispatched,357
+Police Car #170,police,dispatched,927
+Road Repair Team #171,road_repair,dispatched,701
+Road Repair Team #172,road_repair,available,732
+Fire Truck #173,fire,available,174
+Utility Crew #174,utility,available,520
+Police Car #175,police,available,611
+Utility Crew #176,utility,available,726
+Utility Crew #177,utility,offline,770
+Fire Truck #178,fire,available,76
+Utility Crew #179,utility,dispatched,964
+Road Repair Team #180,road_repair,available,633
+Police Car #181,police,available,653
+Police Car #182,police,offline,575
+Utility Crew #183,utility,available,771
+Ambulance #184,medical,available,18
+Police Car #185,police,available,701
+Road Repair Team #186,road_repair,available,261
+Road Repair Team #187,road_repair,available,891
+Road Repair Team #188,road_repair,available,260
+Road Repair Team #189,road_repair,dispatched,69
+Ambulance #190,medical,available,483
+Road Repair Team #191,road_repair,available,789
+Police Car #192,police,dispatched,61
+Utility Crew #193,utility,dispatched,975
+Police Car #194,police,available,250
+Utility Crew #195,utility,dispatched,371
+Police Car #196,police,available,562
+Police Car #197,police,dispatched,677
+Fire Truck #198,fire,dispatched,551
+Police Car #199,police,offline,449
+Road Repair Team #200,road_repair,available,704
+Fire Truck #201,fire,available,905
+Police Car #202,police,available,452
+Road Repair Team #203,road_repair,dispatched,344
+Utility Crew #204,utility,available,748
+Police Car #205,police,offline,478
+Road Repair Team #206,road_repair,available,859
+Police Car #207,police,available,587
+Utility Crew #208,utility,offline,707
+Police Car #209,police,available,614
+Utility Crew #210,utility,available,420
+Road Repair Team #211,road_repair,available,745
+Ambulance #212,medical,available,139
+Police Car #213,police,dispatched,601
+Ambulance #214,medical,available,274
+Fire Truck #215,fire,dispatched,467
+Ambulance #216,medical,available,118
+Police Car #217,police,dispatched,967
+Police Car #218,police,available,321
+Police Car #219,police,available,508
+Fire Truck #220,fire,offline,402
+Utility Crew #221,utility,available,852
+Police Car #222,police,dispatched,803
+Ambulance #223,medical,offline,853
+Road Repair Team #224,road_repair,dispatched,286
+Ambulance #225,medical,available,706
+Ambulance #226,medical,available,313
+Road Repair Team #227,road_repair,available,304
+Road Repair Team #228,road_repair,dispatched,202
+Ambulance #229,medical,available,880
+Ambulance #230,medical,dispatched,594
+Ambulance #231,medical,available,169
+Fire Truck #232,fire,dispatched,832
+Road Repair Team #233,road_repair,available,89
+Fire Truck #234,fire,available,86
+Utility Crew #235,utility,offline,311
+Utility Crew #236,utility,available,354
+Ambulance #237,medical,dispatched,180
+Utility Crew #238,utility,available,118
+Road Repair Team #239,road_repair,available,504
+Road Repair Team #240,road_repair,dispatched,432
+Fire Truck #241,fire,dispatched,520
+Ambulance #242,medical,available,876
+Fire Truck #243,fire,offline,260
+Road Repair Team #244,road_repair,available,704
+Police Car #245,police,dispatched,933
+Road Repair Team #246,road_repair,available,752
+Fire Truck #247,fire,available,698
+Road Repair Team #248,road_repair,available,57
+Fire Truck #249,fire,available,959
+Road Repair Team #250,road_repair,dispatched,166
+Utility Crew #251,utility,offline,54
+Ambulance #252,medical,offline,725
+Utility Crew #253,utility,available,291
+Ambulance #254,medical,available,966
+Utility Crew #255,utility,available,615
+Fire Truck #256,fire,dispatched,209
+Fire Truck #257,fire,available,102
+Road Repair Team #258,road_repair,available,290
+Ambulance #259,medical,available,941
+Ambulance #260,medical,available,930
+Utility Crew #261,utility,available,574
+Fire Truck #262,fire,offline,553
+Utility Crew #263,utility,available,244
+Road Repair Team #264,road_repair,available,471
+Fire Truck #265,fire,dispatched,94
+Police Car #266,police,available,794
+Road Repair Team #267,road_repair,offline,802
+Utility Crew #268,utility,dispatched,195
+Road Repair Team #269,road_repair,dispatched,292
+Road Repair Team #270,road_repair,available,511
+Fire Truck #271,fire,dispatched,836
+Road Repair Team #272,road_repair,available,846
+Road Repair Team #273,road_repair,available,731
+Ambulance #274,medical,dispatched,905
+Utility Crew #275,utility,available,420
+Fire Truck #276,fire,dispatched,866
+Police Car #277,police,dispatched,506
+Fire Truck #278,fire,available,623
+Fire Truck #279,fire,dispatched,319
+Ambulance #280,medical,available,811
+Police Car #281,police,dispatched,266
+Utility Crew #282,utility,available,954
+Utility Crew #283,utility,available,73
+Police Car #284,police,dispatched,677
+Ambulance #285,medical,available,391
+Utility Crew #286,utility,dispatched,810
+Ambulance #287,medical,offline,670
+Police Car #288,police,dispatched,1000
+Fire Truck #289,fire,available,521
+Road Repair Team #290,road_repair,dispatched,229
+Fire Truck #291,fire,available,76
+Fire Truck #292,fire,dispatched,255
+Fire Truck #293,fire,dispatched,765
+Ambulance #294,medical,available,781
+Fire Truck #295,fire,offline,821
+Fire Truck #296,fire,offline,740
+Road Repair Team #297,road_repair,available,865
+Police Car #298,police,available,956
+Road Repair Team #299,road_repair,offline,523
+Road Repair Team #300,road_repair,available,930
+Fire Truck #301,fire,available,79
+Fire Truck #302,fire,available,87
+Fire Truck #303,fire,available,550
+Utility Crew #304,utility,available,243
+Road Repair Team #305,road_repair,offline,779
+Road Repair Team #306,road_repair,available,309
+Fire Truck #307,fire,dispatched,662
+Ambulance #308,medical,dispatched,164
+Fire Truck #309,fire,offline,747
+Utility Crew #310,utility,dispatched,301
+Road Repair Team #311,road_repair,dispatched,434
+Fire Truck #312,fire,available,331
+Police Car #313,police,available,674
+Utility Crew #314,utility,available,465
+Utility Crew #315,utility,available,620
+Ambulance #316,medical,available,700
+Fire Truck #317,fire,available,257
+Police Car #318,police,available,771
+Fire Truck #319,fire,available,258
+Utility Crew #320,utility,dispatched,732
+Ambulance #321,medical,available,7
+Road Repair Team #322,road_repair,available,660
+Fire Truck #323,fire,dispatched,630
+Road Repair Team #324,road_repair,available,211
+Ambulance #325,medical,available,419
+Utility Crew #326,utility,available,397
+Police Car #327,police,available,920
+Ambulance #328,medical,available,858
+Ambulance #329,medical,available,899
+Fire Truck #330,fire,dispatched,214
+Ambulance #331,medical,offline,860
+Road Repair Team #332,road_repair,available,180
+Fire Truck #333,fire,available,242
+Ambulance #334,medical,available,508
+Utility Crew #335,utility,available,699
+Utility Crew #336,utility,available,847
+Fire Truck #337,fire,available,670
+Road Repair Team #338,road_repair,offline,529
+Road Repair Team #339,road_repair,available,547
+Fire Truck #340,fire,dispatched,619
+Fire Truck #341,fire,dispatched,896
+Fire Truck #342,fire,offline,434
+Fire Truck #343,fire,available,632
+Utility Crew #344,utility,available,468
+Ambulance #345,medical,dispatched,3
+Utility Crew #346,utility,available,128
+Utility Crew #347,utility,available,416
+Police Car #348,police,available,385
+Fire Truck #349,fire,available,107
+Fire Truck #350,fire,dispatched,190
+Ambulance #351,medical,available,448
+Fire Truck #352,fire,dispatched,46
+Utility Crew #353,utility,available,922
+Police Car #354,police,available,37
+Utility Crew #355,utility,available,133
+Fire Truck #356,fire,offline,958
+Road Repair Team #357,road_repair,available,953
+Police Car #358,police,available,458
+Ambulance #359,medical,dispatched,2
+Police Car #360,police,offline,435
+Fire Truck #361,fire,dispatched,670
+Ambulance #362,medical,available,74
+Ambulance #363,medical,dispatched,522
+Police Car #364,police,available,570
+Ambulance #365,medical,offline,106
+Ambulance #366,medical,dispatched,423
+Utility Crew #367,utility,dispatched,759
+Fire Truck #368,fire,available,188
+Police Car #369,police,dispatched,785
+Ambulance #370,medical,available,379
+Police Car #371,police,available,929
+Ambulance #372,medical,dispatched,173
+Ambulance #373,medical,available,618
+Fire Truck #374,fire,available,831
+Road Repair Team #375,road_repair,available,224
+Ambulance #376,medical,available,75
+Ambulance #377,medical,available,178
+Police Car #378,police,available,834
+Road Repair Team #379,road_repair,available,519
+Ambulance #380,medical,dispatched,845
+Fire Truck #381,fire,dispatched,707
+Utility Crew #382,utility,available,123
+Utility Crew #383,utility,available,375
+Fire Truck #384,fire,dispatched,51
+Fire Truck #385,fire,available,951
+Police Car #386,police,available,852
+Fire Truck #387,fire,available,483
+Utility Crew #388,utility,available,409
+Fire Truck #389,fire,available,100
+Road Repair Team #390,road_repair,available,69
+Road Repair Team #391,road_repair,available,547
+Utility Crew #392,utility,available,433
+Utility Crew #393,utility,available,315
+Ambulance #394,medical,available,982
+Road Repair Team #395,road_repair,available,499
+Ambulance #396,medical,dispatched,292
+Utility Crew #397,utility,available,42
+Police Car #398,police,available,655
+Police Car #399,police,offline,44
+Ambulance #400,medical,available,97
+Utility Crew #401,utility,available,210
+Utility Crew #402,utility,available,436
+Ambulance #403,medical,available,553
+Road Repair Team #404,road_repair,offline,640
+Utility Crew #405,utility,offline,826
+Ambulance #406,medical,available,868
+Ambulance #407,medical,offline,974
+Utility Crew #408,utility,available,217
+Ambulance #409,medical,available,102
+Utility Crew #410,utility,available,627
+Police Car #411,police,dispatched,633
+Road Repair Team #412,road_repair,available,685
+Police Car #413,police,offline,336
+Ambulance #414,medical,available,27
+Ambulance #415,medical,available,533
+Road Repair Team #416,road_repair,available,430
+Fire Truck #417,fire,dispatched,260
+Utility Crew #418,utility,available,862
+Fire Truck #419,fire,available,446
+Ambulance #420,medical,available,575
+Road Repair Team #421,road_repair,available,244
+Fire Truck #422,fire,available,679
+Utility Crew #423,utility,offline,137
+Ambulance #424,medical,dispatched,397
+Road Repair Team #425,road_repair,dispatched,910
+Ambulance #426,medical,dispatched,693
+Fire Truck #427,fire,available,721
+Road Repair Team #428,road_repair,available,481
+Ambulance #429,medical,available,970
+Police Car #430,police,available,51
+Fire Truck #431,fire,available,933
+Ambulance #432,medical,dispatched,835
+Fire Truck #433,fire,available,534
+Utility Crew #434,utility,dispatched,506
+Police Car #435,police,dispatched,516
+Police Car #436,police,available,71
+Utility Crew #437,utility,available,305
+Police Car #438,police,available,956
+Police Car #439,police,available,581
+Utility Crew #440,utility,available,778
+Fire Truck #441,fire,offline,659
+Police Car #442,police,dispatched,403
+Police Car #443,police,available,666
+Utility Crew #444,utility,available,686
+Police Car #445,police,available,923
+Ambulance #446,medical,dispatched,545
+Fire Truck #447,fire,available,802
+Police Car #448,police,available,959
+Road Repair Team #449,road_repair,available,104
+Police Car #450,police,available,220
+Utility Crew #451,utility,available,547
+Police Car #452,police,available,989
+Fire Truck #453,fire,available,699
+Police Car #454,police,dispatched,535
+Road Repair Team #455,road_repair,available,911
+Road Repair Team #456,road_repair,available,102
+Ambulance #457,medical,offline,637
+Ambulance #458,medical,dispatched,373
+Police Car #459,police,available,87
+Ambulance #460,medical,dispatched,788
+Police Car #461,police,available,108
+Ambulance #462,medical,offline,29
+Fire Truck #463,fire,available,416
+Utility Crew #464,utility,dispatched,671
+Utility Crew #465,utility,available,152
+Ambulance #466,medical,available,5
+Utility Crew #467,utility,dispatched,537
+Ambulance #468,medical,dispatched,590
+Utility Crew #469,utility,dispatched,305
+Fire Truck #470,fire,offline,320
+Ambulance #471,medical,available,11
+Road Repair Team #472,road_repair,available,391
+Utility Crew #473,utility,available,501
+Police Car #474,police,available,773
+Utility Crew #475,utility,dispatched,781
+Road Repair Team #476,road_repair,available,905
+Police Car #477,police,available,599
+Utility Crew #478,utility,dispatched,538
+Ambulance #479,medical,available,965
+Fire Truck #480,fire,offline,984
+Utility Crew #481,utility,available,555
+Ambulance #482,medical,offline,57
+Ambulance #483,medical,available,183
+Police Car #484,police,available,549
+Road Repair Team #485,road_repair,available,120
+Fire Truck #486,fire,offline,459
+Fire Truck #487,fire,available,427
+Fire Truck #488,fire,dispatched,771
+Fire Truck #489,fire,available,525
+Ambulance #490,medical,available,946
+Police Car #491,police,dispatched,879
+Utility Crew #492,utility,available,745
+Road Repair Team #493,road_repair,available,160
+Fire Truck #494,fire,available,374
+Ambulance #495,medical,offline,871
+Road Repair Team #496,road_repair,available,387
+Utility Crew #497,utility,available,997
+Ambulance #498,medical,available,425
+Ambulance #499,medical,available,16
+Ambulance #500,medical,available,618
+Road Repair Team #501,road_repair,available,406
+Utility Crew #502,utility,dispatched,977
+Fire Truck #503,fire,dispatched,622
+Utility Crew #504,utility,dispatched,757
+Fire Truck #505,fire,dispatched,49
+Ambulance #506,medical,available,500
+Utility Crew #507,utility,offline,85
+Police Car #508,police,offline,230
+Police Car #509,police,available,39
+Utility Crew #510,utility,available,850
+Ambulance #511,medical,available,926
+Fire Truck #512,fire,available,277
+Fire Truck #513,fire,offline,912
+Road Repair Team #514,road_repair,available,433
+Fire Truck #515,fire,available,519
+Police Car #516,police,dispatched,902
+Road Repair Team #517,road_repair,available,728
+Road Repair Team #518,road_repair,available,961
+Police Car #519,police,available,799
+Utility Crew #520,utility,available,456
+Fire Truck #521,fire,available,387
+Ambulance #522,medical,available,173
+Utility Crew #523,utility,available,20
+Ambulance #524,medical,dispatched,474
+Ambulance #525,medical,available,376
+Police Car #526,police,available,223
+Ambulance #527,medical,available,668
+Utility Crew #528,utility,available,102
+Fire Truck #529,fire,offline,494
+Ambulance #530,medical,available,699
+Police Car #531,police,available,497
+Utility Crew #532,utility,available,688
+Utility Crew #533,utility,available,386
+Ambulance #534,medical,dispatched,239
+Ambulance #535,medical,dispatched,681
+Police Car #536,police,available,795
+Road Repair Team #537,road_repair,available,758
+Utility Crew #538,utility,available,375
+Road Repair Team #539,road_repair,available,74
+Fire Truck #540,fire,available,78
+Utility Crew #541,utility,available,898
+Ambulance #542,medical,available,768
+Ambulance #543,medical,available,695
+Fire Truck #544,fire,dispatched,313
+Road Repair Team #545,road_repair,available,614
+Road Repair Team #546,road_repair,dispatched,880
+Fire Truck #547,fire,available,684
+Police Car #548,police,available,73
+Road Repair Team #549,road_repair,available,869
+Utility Crew #550,utility,available,751
+Police Car #551,police,available,951
+Utility Crew #552,utility,dispatched,769
+Fire Truck #553,fire,dispatched,219
+Ambulance #554,medical,offline,321
+Fire Truck #555,fire,dispatched,611
+Utility Crew #556,utility,available,501
+Utility Crew #557,utility,available,52
+Police Car #558,police,available,710
+Fire Truck #559,fire,available,177
+Fire Truck #560,fire,available,479
+Ambulance #561,medical,available,223
+Road Repair Team #562,road_repair,offline,226
+Fire Truck #563,fire,dispatched,734
+Road Repair Team #564,road_repair,available,448
+Ambulance #565,medical,dispatched,385
+Utility Crew #566,utility,dispatched,492
+Ambulance #567,medical,offline,954
+Fire Truck #568,fire,available,97
+Fire Truck #569,fire,dispatched,966
+Fire Truck #570,fire,available,937
+Fire Truck #571,fire,available,763
+Road Repair Team #572,road_repair,available,2
+Police Car #573,police,available,781
+Road Repair Team #574,road_repair,dispatched,786
+Utility Crew #575,utility,available,902
+Fire Truck #576,fire,dispatched,410
+Road Repair Team #577,road_repair,available,495
+Road Repair Team #578,road_repair,available,230
+Road Repair Team #579,road_repair,available,230
+Fire Truck #580,fire,available,879
+Road Repair Team #581,road_repair,dispatched,831
+Ambulance #582,medical,available,889
+Police Car #583,police,available,606
+Utility Crew #584,utility,available,507
+Fire Truck #585,fire,offline,778
+Police Car #586,police,available,230
+Fire Truck #587,fire,available,328
+Utility Crew #588,utility,available,549
+Utility Crew #589,utility,available,363
+Road Repair Team #590,road_repair,available,764
+Utility Crew #591,utility,available,242
+Road Repair Team #592,road_repair,available,607
+Fire Truck #593,fire,offline,827
+Ambulance #594,medical,dispatched,645
+Utility Crew #595,utility,available,195
+Fire Truck #596,fire,offline,222
+Fire Truck #597,fire,available,654
+Police Car #598,police,available,943
+Fire Truck #599,fire,dispatched,512
+Utility Crew #600,utility,available,858
+Utility Crew #601,utility,available,391
+Police Car #602,police,dispatched,385
+Utility Crew #603,utility,available,82
+Utility Crew #604,utility,dispatched,31
+Ambulance #605,medical,available,731
+Fire Truck #606,fire,dispatched,62
+Fire Truck #607,fire,offline,982
+Road Repair Team #608,road_repair,available,780
+Utility Crew #609,utility,dispatched,892
+Utility Crew #610,utility,available,707
+Police Car #611,police,available,497
+Ambulance #612,medical,available,65
+Utility Crew #613,utility,offline,124
+Utility Crew #614,utility,available,90
+Road Repair Team #615,road_repair,available,911
+Road Repair Team #616,road_repair,offline,343
+Road Repair Team #617,road_repair,offline,77
+Ambulance #618,medical,available,523
+Road Repair Team #619,road_repair,available,385
+Police Car #620,police,dispatched,233
+Ambulance #621,medical,available,649
+Ambulance #622,medical,available,2
+Utility Crew #623,utility,available,188
+Utility Crew #624,utility,available,386
+Road Repair Team #625,road_repair,dispatched,905
+Ambulance #626,medical,dispatched,818
+Road Repair Team #627,road_repair,available,836
+Ambulance #628,medical,offline,482
+Police Car #629,police,available,510
+Utility Crew #630,utility,available,309
+Road Repair Team #631,road_repair,available,377
+Utility Crew #632,utility,available,593
+Ambulance #633,medical,available,477
+Ambulance #634,medical,dispatched,665
+Fire Truck #635,fire,dispatched,724
+Fire Truck #636,fire,available,658
+Fire Truck #637,fire,offline,547
+Fire Truck #638,fire,available,168
+Utility Crew #639,utility,available,537
+Road Repair Team #640,road_repair,available,512
+Ambulance #641,medical,available,316
+Utility Crew #642,utility,available,3
+Police Car #643,police,available,35
+Police Car #644,police,available,805
+Fire Truck #645,fire,offline,704
+Road Repair Team #646,road_repair,dispatched,179
+Road Repair Team #647,road_repair,dispatched,125
+Fire Truck #648,fire,available,38
+Ambulance #649,medical,dispatched,223
+Fire Truck #650,fire,available,589
+Utility Crew #651,utility,available,633
+Ambulance #652,medical,dispatched,401
+Fire Truck #653,fire,available,714
+Ambulance #654,medical,available,98
+Road Repair Team #655,road_repair,available,724
+Police Car #656,police,dispatched,596
+Utility Crew #657,utility,available,989
+Police Car #658,police,dispatched,346
+Ambulance #659,medical,dispatched,451
+Police Car #660,police,dispatched,194
+Fire Truck #661,fire,available,607
+Fire Truck #662,fire,dispatched,764
+Fire Truck #663,fire,available,949
+Ambulance #664,medical,available,275
+Police Car #665,police,available,952
+Fire Truck #666,fire,available,971
+Police Car #667,police,dispatched,680
+Road Repair Team #668,road_repair,available,659
+Road Repair Team #669,road_repair,dispatched,540
+Utility Crew #670,utility,available,423
+Utility Crew #671,utility,available,417
+Utility Crew #672,utility,available,238
+Police Car #673,police,available,474
+Utility Crew #674,utility,available,588
+Ambulance #675,medical,dispatched,899
+Utility Crew #676,utility,dispatched,66
+Ambulance #677,medical,available,156
+Fire Truck #678,fire,available,867
+Fire Truck #679,fire,dispatched,575
+Utility Crew #680,utility,available,36
+Fire Truck #681,fire,available,239
+Road Repair Team #682,road_repair,dispatched,571
+Fire Truck #683,fire,dispatched,5
+Road Repair Team #684,road_repair,dispatched,795
+Road Repair Team #685,road_repair,available,967
+Police Car #686,police,dispatched,97
+Fire Truck #687,fire,offline,911
+Road Repair Team #688,road_repair,available,741
+Utility Crew #689,utility,available,938
+Road Repair Team #690,road_repair,available,977
+Fire Truck #691,fire,available,914
+Utility Crew #692,utility,available,616
+Utility Crew #693,utility,available,337
+Fire Truck #694,fire,available,574
+Road Repair Team #695,road_repair,available,5
+Road Repair Team #696,road_repair,available,817
+Fire Truck #697,fire,available,584
+Utility Crew #698,utility,available,567
+Ambulance #699,medical,available,977
+Road Repair Team #700,road_repair,dispatched,15
+Road Repair Team #701,road_repair,available,299
+Fire Truck #702,fire,available,438
+Fire Truck #703,fire,available,750
+Road Repair Team #704,road_repair,available,992
+Fire Truck #705,fire,available,966
+Road Repair Team #706,road_repair,dispatched,279
+Ambulance #707,medical,offline,605
+Fire Truck #708,fire,available,283
+Fire Truck #709,fire,dispatched,561
+Utility Crew #710,utility,dispatched,523
+Utility Crew #711,utility,available,316
+Ambulance #712,medical,dispatched,918
+Utility Crew #713,utility,available,600
+Ambulance #714,medical,available,926
+Utility Crew #715,utility,available,39
+Fire Truck #716,fire,available,825
+Police Car #717,police,available,460
+Utility Crew #718,utility,available,913
+Police Car #719,police,dispatched,855
+Fire Truck #720,fire,available,91
+Police Car #721,police,dispatched,845
+Fire Truck #722,fire,dispatched,40
+Police Car #723,police,available,158
+Road Repair Team #724,road_repair,offline,707
+Fire Truck #725,fire,dispatched,408
+Fire Truck #726,fire,available,474
+Police Car #727,police,dispatched,6
+Fire Truck #728,fire,available,53
+Fire Truck #729,fire,dispatched,890
+Utility Crew #730,utility,available,482
+Fire Truck #731,fire,dispatched,28
+Ambulance #732,medical,dispatched,210
+Ambulance #733,medical,available,595
+Road Repair Team #734,road_repair,dispatched,952
+Fire Truck #735,fire,available,658
+Utility Crew #736,utility,dispatched,544
+Police Car #737,police,dispatched,976
+Road Repair Team #738,road_repair,available,518
+Fire Truck #739,fire,available,824
+Police Car #740,police,available,744
+Fire Truck #741,fire,available,282
+Police Car #742,police,dispatched,845
+Ambulance #743,medical,dispatched,890
+Utility Crew #744,utility,available,150
+Ambulance #745,medical,available,923
+Utility Crew #746,utility,available,596
+Fire Truck #747,fire,available,653
+Police Car #748,police,available,783
+Fire Truck #749,fire,available,84
+Fire Truck #750,fire,dispatched,36
+Police Car #751,police,offline,782
+Road Repair Team #752,road_repair,dispatched,104
+Road Repair Team #753,road_repair,available,982
+Utility Crew #754,utility,available,570
+Police Car #755,police,available,550
+Utility Crew #756,utility,dispatched,659
+Utility Crew #757,utility,available,789
+Police Car #758,police,available,77
+Utility Crew #759,utility,available,350
+Ambulance #760,medical,dispatched,500
+Police Car #761,police,available,817
+Fire Truck #762,fire,dispatched,965
+Ambulance #763,medical,available,147
+Road Repair Team #764,road_repair,dispatched,74
+Ambulance #765,medical,offline,50
+Road Repair Team #766,road_repair,available,802
+Ambulance #767,medical,available,508
+Ambulance #768,medical,available,773
+Police Car #769,police,available,297
+Police Car #770,police,dispatched,488
+Utility Crew #771,utility,available,513
+Fire Truck #772,fire,available,135
+Fire Truck #773,fire,available,783
+Utility Crew #774,utility,available,598
+Ambulance #775,medical,available,614
+Fire Truck #776,fire,dispatched,616
+Fire Truck #777,fire,offline,396
+Police Car #778,police,dispatched,5
+Police Car #779,police,dispatched,243
+Ambulance #780,medical,available,999
+Ambulance #781,medical,available,58
+Police Car #782,police,dispatched,860
+Police Car #783,police,dispatched,540
+Police Car #784,police,available,924
+Police Car #785,police,available,228
+Road Repair Team #786,road_repair,available,675
+Utility Crew #787,utility,available,519
+Fire Truck #788,fire,dispatched,913
+Police Car #789,police,available,816
+Ambulance #790,medical,dispatched,974
+Utility Crew #791,utility,dispatched,770
+Police Car #792,police,offline,368
+Road Repair Team #793,road_repair,dispatched,20
+Fire Truck #794,fire,available,74
+Road Repair Team #795,road_repair,available,69
+Fire Truck #796,fire,available,561
+Ambulance #797,medical,available,353
+Ambulance #798,medical,available,526
+Ambulance #799,medical,available,602
+Road Repair Team #800,road_repair,available,90
+Fire Truck #801,fire,available,839
+Road Repair Team #802,road_repair,dispatched,101
+Ambulance #803,medical,available,893
+Road Repair Team #804,road_repair,available,458
+Fire Truck #805,fire,available,247
+Police Car #806,police,available,954
+Road Repair Team #807,road_repair,available,513
+Fire Truck #808,fire,available,114
+Ambulance #809,medical,available,449
+Utility Crew #810,utility,available,30
+Police Car #811,police,offline,143
+Road Repair Team #812,road_repair,available,858
+Road Repair Team #813,road_repair,available,229
+Ambulance #814,medical,dispatched,459
+Road Repair Team #815,road_repair,available,571
+Police Car #816,police,dispatched,51
+Fire Truck #817,fire,available,130
+Road Repair Team #818,road_repair,available,836
+Utility Crew #819,utility,available,688
+Police Car #820,police,available,278
+Ambulance #821,medical,available,182
+Police Car #822,police,available,476
+Ambulance #823,medical,dispatched,985
+Police Car #824,police,dispatched,549
+Utility Crew #825,utility,available,509
+Police Car #826,police,available,882
+Road Repair Team #827,road_repair,dispatched,822
+Police Car #828,police,dispatched,424
+Police Car #829,police,available,780
+Ambulance #830,medical,available,142
+Utility Crew #831,utility,available,787
+Road Repair Team #832,road_repair,dispatched,306
+Fire Truck #833,fire,offline,892
+Road Repair Team #834,road_repair,dispatched,202
+Fire Truck #835,fire,dispatched,257
+Utility Crew #836,utility,available,566
+Ambulance #837,medical,available,605
+Utility Crew #838,utility,available,474
+Fire Truck #839,fire,available,676
+Fire Truck #840,fire,dispatched,936
+Ambulance #841,medical,available,942
+Utility Crew #842,utility,dispatched,476
+Road Repair Team #843,road_repair,available,239
+Fire Truck #844,fire,dispatched,705
+Fire Truck #845,fire,dispatched,933
+Utility Crew #846,utility,available,553
+Ambulance #847,medical,available,127
+Ambulance #848,medical,dispatched,955
+Road Repair Team #849,road_repair,available,505
+Utility Crew #850,utility,dispatched,29
+Utility Crew #851,utility,available,64
+Ambulance #852,medical,available,330
+Police Car #853,police,available,88
+Utility Crew #854,utility,available,432
+Utility Crew #855,utility,available,804
+Ambulance #856,medical,dispatched,226
+Police Car #857,police,available,600
+Ambulance #858,medical,available,405
+Utility Crew #859,utility,dispatched,611
+Utility Crew #860,utility,offline,449
+Police Car #861,police,offline,256
+Police Car #862,police,offline,604
+Ambulance #863,medical,dispatched,266
+Utility Crew #864,utility,available,594
+Ambulance #865,medical,offline,193
+Utility Crew #866,utility,dispatched,31
+Utility Crew #867,utility,available,425
+Ambulance #868,medical,offline,594
+Road Repair Team #869,road_repair,available,381
+Fire Truck #870,fire,available,14
+Fire Truck #871,fire,dispatched,748
+Fire Truck #872,fire,available,999
+Utility Crew #873,utility,available,346
+Utility Crew #874,utility,available,232
+Ambulance #875,medical,available,422
+Utility Crew #876,utility,available,826
+Utility Crew #877,utility,available,368
+Fire Truck #878,fire,dispatched,741
+Police Car #879,police,offline,453
+Fire Truck #880,fire,dispatched,301
+Fire Truck #881,fire,available,457
+Fire Truck #882,fire,dispatched,323
+Police Car #883,police,offline,278
+Utility Crew #884,utility,available,216
+Ambulance #885,medical,available,340
+Fire Truck #886,fire,available,692
+Ambulance #887,medical,dispatched,67
+Police Car #888,police,offline,50
+Road Repair Team #889,road_repair,dispatched,767
+Road Repair Team #890,road_repair,dispatched,545
+Police Car #891,police,available,550
+Fire Truck #892,fire,available,920
+Road Repair Team #893,road_repair,offline,38
+Ambulance #894,medical,available,688
+Ambulance #895,medical,dispatched,287
+Road Repair Team #896,road_repair,available,623
+Road Repair Team #897,road_repair,available,751
+Police Car #898,police,dispatched,792
+Road Repair Team #899,road_repair,available,865
+Fire Truck #900,fire,available,148
+Utility Crew #901,utility,offline,210
+Road Repair Team #902,road_repair,offline,42
+Police Car #903,police,offline,869
+Fire Truck #904,fire,dispatched,432
+Fire Truck #905,fire,offline,713
+Utility Crew #906,utility,available,986
+Police Car #907,police,available,590
+Fire Truck #908,fire,available,935
+Ambulance #909,medical,available,444
+Road Repair Team #910,road_repair,available,241
+Police Car #911,police,available,70
+Fire Truck #912,fire,dispatched,51
+Road Repair Team #913,road_repair,offline,291
+Fire Truck #914,fire,available,154
+Police Car #915,police,available,466
+Police Car #916,police,dispatched,739
+Fire Truck #917,fire,available,212
+Ambulance #918,medical,dispatched,813
+Police Car #919,police,dispatched,436
+Utility Crew #920,utility,dispatched,742
+Fire Truck #921,fire,dispatched,781
+Fire Truck #922,fire,available,101
+Utility Crew #923,utility,dispatched,615
+Road Repair Team #924,road_repair,available,557
+Police Car #925,police,dispatched,565
+Road Repair Team #926,road_repair,available,771
+Road Repair Team #927,road_repair,available,10
+Police Car #928,police,dispatched,644
+Road Repair Team #929,road_repair,dispatched,324
+Police Car #930,police,available,925
+Police Car #931,police,available,320
+Police Car #932,police,available,276
+Police Car #933,police,available,645
+Road Repair Team #934,road_repair,available,552
+Fire Truck #935,fire,available,498
+Fire Truck #936,fire,dispatched,286
+Utility Crew #937,utility,available,61
+Ambulance #938,medical,available,721
+Road Repair Team #939,road_repair,available,482
+Road Repair Team #940,road_repair,available,680
+Utility Crew #941,utility,available,915
+Fire Truck #942,fire,available,731
+Police Car #943,police,dispatched,239
+Road Repair Team #944,road_repair,available,799
+Ambulance #945,medical,available,372
+Fire Truck #946,fire,available,22
+Road Repair Team #947,road_repair,available,224
+Ambulance #948,medical,available,771
+Police Car #949,police,available,2
+Utility Crew #950,utility,available,416
+Ambulance #951,medical,offline,154
+Police Car #952,police,available,62
+Police Car #953,police,available,956
+Fire Truck #954,fire,available,664
+Police Car #955,police,available,704
+Ambulance #956,medical,available,256
+Fire Truck #957,fire,offline,297
+Ambulance #958,medical,dispatched,918
+Fire Truck #959,fire,dispatched,595
+Fire Truck #960,fire,available,358
+Road Repair Team #961,road_repair,available,604
+Fire Truck #962,fire,available,615
+Road Repair Team #963,road_repair,available,737
+Ambulance #964,medical,available,280
+Ambulance #965,medical,available,285
+Road Repair Team #966,road_repair,dispatched,545
+Ambulance #967,medical,available,145
+Road Repair Team #968,road_repair,available,206
+Utility Crew #969,utility,available,804
+Utility Crew #970,utility,available,62
+Police Car #971,police,dispatched,123
+Utility Crew #972,utility,dispatched,434
+Fire Truck #973,fire,dispatched,656
+Fire Truck #974,fire,available,228
+Utility Crew #975,utility,available,195
+Fire Truck #976,fire,dispatched,401
+Ambulance #977,medical,available,724
+Ambulance #978,medical,offline,88
+Police Car #979,police,dispatched,553
+Ambulance #980,medical,available,913
+Ambulance #981,medical,offline,49
+Road Repair Team #982,road_repair,available,768
+Utility Crew #983,utility,available,603
+Police Car #984,police,offline,336
+Utility Crew #985,utility,offline,67
+Road Repair Team #986,road_repair,dispatched,687
+Ambulance #987,medical,available,825
+Police Car #988,police,dispatched,189
+Utility Crew #989,utility,available,138
+Police Car #990,police,available,722
+Road Repair Team #991,road_repair,available,563
+Police Car #992,police,available,36
+Police Car #993,police,available,73
+Utility Crew #994,utility,available,181
+Utility Crew #995,utility,available,526
+Ambulance #996,medical,dispatched,455
+Police Car #997,police,dispatched,186
+Fire Truck #998,fire,offline,389
+Ambulance #999,medical,available,867
+Police Car #1000,police,dispatched,462
