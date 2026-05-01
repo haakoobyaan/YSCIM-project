@@ -55,15 +55,14 @@ BEGIN
     LIMIT 1; -- Return only the closest one
 END;
 $$;
--- =================================================================================
--- 2: Dynamic Infrastructure Health Grader (NOT SURE ABOUT THIS ONE)
--- =================================================================================
--- Description: Evaluates every infrastructure unit, calculates a penalty score based 
--- on historical incidents and current outages, and assigns a dynamic letter grade.
 
+-------------------------------------------------------------------------------------
+-- 2: Dynamic Infrastructure Health Grader  
+-- Evaluates every infrastructure unit, calculates a penalty score based 
+-- on historical incidents and current outages, and assigns a dynamic letter grade.
+ 
 CREATE OR REPLACE FUNCTION generate_infrastructure_health_report()
 RETURNS TABLE (infr_id INT, type VARCHAR, penalty_score INT, health_grade VARCHAR) 
-LANGUAGE plpgsql
 AS $$
 BEGIN
     RETURN QUERY
@@ -76,24 +75,28 @@ BEGIN
             (SELECT COUNT(*) FROM Outage o WHERE o.infr_id = iu.infr_id AND o.status = 'active') * 50 AS calculated_score
         FROM InfrastructureUnit iu
         LEFT JOIN Incident i ON iu.infr_id = i.infr_id
-        GROUP BY iu.infr_id, iu.type
-    )
+        GROUP BY iu.infr_id, iu.type)
     SELECT 
         pd.infr_id,
         pd.type,
         pd.calculated_score::INT,
         -- The Grading Algorithm
         CASE 
-            WHEN pd.calculated_score = 0 THEN 'A (Perfect)'
-            WHEN pd.calculated_score <= 20 THEN 'B (Good)'
-            WHEN pd.calculated_score <= 50 THEN 'C (Needs Inspection)'
-            WHEN pd.calculated_score <= 100 THEN 'D (High Risk)'
+            WHEN pd.calculated_score <= 2000 THEN 'A (Perfect)'
+            WHEN pd.calculated_score <= 4500 THEN 'B (Good)'
+            WHEN pd.calculated_score <= 5000 THEN 'C (Needs Inspection)'
+            WHEN pd.calculated_score <= 6000 THEN 'D (High Risk)'
             ELSE 'F (Critical Failure)'
         END::VARCHAR AS health_grade
     FROM PenaltyData pd
     ORDER BY pd.calculated_score DESC;
 END;
-$$;
+$$ LANGUAGE plpgsql;
+
+
+SELECT * 
+FROM generate_infrastructure_health_report();
+
 
 --Vika--
 CREATE OR REPLACE FUNCTION notify_users_about_outage(p_outage_id INT)
