@@ -24,12 +24,26 @@
 --      Finds the district of the affected location.
 --      Sends/prints notifications for all users in that district.
 
+-- 4. notify_users_when_outage_is_resolved()
+--      Runs automatically after the status of an outage is updated.
+--      Checks whether the new outage status is resolved.
+--      Makes sure the status actually changed to resolved.
+--      Finds the district where the outage happened through LocationOutage and Location.
+--      Finds all users who live in the same district.
+--      Sends/prints notifications for those users in the pgAdmin Messages tab.
+
+
 -- TRIGGER
 
--- trg_notify_users_when_active_outage_location_added
+-- trigger_notify_users_when_active_outage_location_added
 --      Runs AFTER INSERT on LocationOutage.
 --      Calls notify_users_when_active_outage_location_added().
 --      Automatically notifies users when an active outage is assigned to a location.
+
+-- trigger_notify_users_when_outage_is_resolved
+--      Runs AFTER UPDATE OF status on Outage.
+--      Calls notify_users_when_outage_is_resolved().
+--      Automatically notifies users when an existing outage status changes to resolved.
 
 -- SUMMARY OF THE CYCLE
 
@@ -40,6 +54,11 @@
 --   trigger runs automatically
 --   users in the affected district are notified
 
+-- Later, when the outage status is updated to resolved
+--   resolved outage trigger runs automatically
+--   affected district is found
+--   users in the same district are found
+--   users are notified that the outage is resolved
  
 
 CREATE OR REPLACE FUNCTION insert_sensor_data_with_location(p_value NUMERIC, p_sensor_id INT, p_location_id INT)
@@ -126,8 +145,9 @@ $$ LANGUAGE plpgsql;
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
-DROP TRIGGER IF EXISTS trg_notify_users_when_active_outage_location_added ON LocationOutage;
-CREATE TRIGGER trg_notify_users_when_active_outage_location_added
+DROP TRIGGER IF EXISTS trigger_notify_users_when_active_outage_location_added ON LocationOutage;
+
+CREATE TRIGGER trigger_notify_users_when_active_outage_location_added
 AFTER INSERT ON LocationOutage
 FOR EACH ROW
 EXECUTE FUNCTION notify_users_when_active_outage_location_added();
@@ -178,9 +198,9 @@ $$ LANGUAGE plpgsql;
 
 --<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
-DROP TRIGGER IF EXISTS trg_notify_users_when_outage_is_resolved ON Outage;
+DROP TRIGGER IF EXISTS trigger_notify_users_when_outage_is_resolved ON Outage;
 
-CREATE TRIGGER trg_notify_users_when_outage_is_resolved
+CREATE TRIGGER trigger_notify_users_when_outage_is_resolved
 AFTER UPDATE OF status ON Outage
 FOR EACH ROW
 EXECUTE FUNCTION notify_users_when_outage_is_resolved();
