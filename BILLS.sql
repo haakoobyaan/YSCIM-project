@@ -30,6 +30,9 @@ $$ LANGUAGE plpgsql AS $$;
 -- CALL generate_monthly_bills(75.00);
 
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+
 CREATE OR REPLACE FUNCTION get_user_bill_summary(p_user_id INT)
 RETURNS TABLE (
     utility_name    VARCHAR(100),
@@ -64,6 +67,7 @@ $$;
 -- SELECT * FROM get_user_bill_summary(1);
 
 
+--<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 
 CREATE OR REPLACE FUNCTION mark_overdue_bills()
