@@ -5,6 +5,8 @@
 -- Infrastructure Assessment
 -- Evaluates every infrastructure unit, calculates a penalty score based 
 -- on historical incidents and current outages, and assigns a dynamic letter grade.
+
+=================================================================================================================================================================== 
  
 CREATE OR REPLACE FUNCTION generate_infrastructure_health_report()
 RETURNS TABLE (infr_id INT, type VARCHAR, penalty_score INT, health_grade VARCHAR) 
@@ -107,6 +109,7 @@ FROM generate_infrastructure_health_report();
 --   affected district is found
 --   users in the same district are found
 --   users are notified that the outage is resolved
+=================================================================================================================================================================== 
 
 CREATE OR REPLACE FUNCTION insert_sensor_data_with_location(p_value NUMERIC, p_sensor_id INT, p_location_id INT)
 RETURNS INT AS $$
@@ -268,9 +271,33 @@ $$ LANGUAGE plpgsql;
 
 
 
+
+-- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
 ----------------------------------------
--- Incident_insertion_Cycle  --
+-- ITHE SMART CITY INCIDENT LIFECYCLE  --
 ----------------------------------------
+-- This module fully automates the lifecycle of an Incident, touching 8 different ERD entities 
+-- (Incident, Location, InfrastructureUnit, MaintenanceRequest, InfrUnit_MaintRequest_Incident, 
+-- EmergencyUnit, Outage, and MaintenanceHistory) through a 2-Phase workflow:
+
+   -- PHASE 1: AUTOMATED DISPATCH (Trigger: trg_after_incident_insert)
+   -- ----------------------------------------------------------------------------------------------
+   -- 1. A citizen or sensor inserts a new Incident (linked to a Location and Infrastructure).
+   -- 2. The trigger instantly creates a 'pending' MaintenanceRequest.
+   -- 3. It connects the Incident, Infrastructure, and Request in the junction table.
+   -- 4. It runs the Haversine formula(we found this on internet, to be able to work with coordinates) to find the closest 'available' Emergency Unit.
+   -- 5. It updates the Emergency Unit to 'dispatched' and links it to the Incident.
+
+   -- PHASE 2: SAFE RESOLUTION (Stored Procedure: complete_incident_resolution)
+   -- ----------------------------------------------------------------------------------------------
+   -- 1. The dispatcher calls this procedure, which locks the row (FOR UPDATE).
+   -- 2. The Incident is marked 'resolved' and timestamped.
+   -- 3. The linked MaintenanceRequest is marked 'completed'.
+   -- 4. Any active Outage linked to this request is automatically 'resolved'.
+   -- 5. The dispatched Emergency Unit is returned to 'available' status.
+   -- 6. The final repair notes are permanently saved into MaintenanceHistory.
+============================================================================================== 
 
 CREATE OR REPLACE FUNCTION find_closest_unit(p_incident_id INT)
 RETURNS TABLE (
@@ -493,15 +520,21 @@ COMMIT;
 
 -- NOTICE:  Incident 67, request 519, and emergency unit 346 completed successfully
 
---<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
---- INDEX  ---
+
+
+
+-- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+----------------------------------------
+-- INDEX --
+----------------------------------------
 -- This script compares query execution before and after creating indexes.
 -- DROP INDEX ensures the first EXPLAIN ANALYZE runs without indexes.
 -- After each index is created, the same query is tested again.
 -- The goal is to show reduced execution time and a better access path.
 
--------------------------------------------
+=================================================================================================================================================================== 
 
 DROP INDEX IF EXISTS idx_active_incidents;
 
@@ -561,9 +594,11 @@ WHERE user_id = 15 AND status = 'unpaid';
 
 
 
+-- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
-
---Views--
+----------------------------------------
+--VIEW --
+----------------------------------------
 
 
 --User View--
@@ -616,6 +651,8 @@ LEFT JOIN Incident my_i
 
 WHERE u.user_id = 1 AND o.status = 'active' AND i.status = 'open';
 
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 -- Stakeholder View -- showing what is broken, where it is, and how fast it is being fixed without exposing raw tables
 CREATE OR REPLACE VIEW Stakeholder_Infrastructure_Dashboard AS
