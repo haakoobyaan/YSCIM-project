@@ -138,13 +138,6 @@ BEGIN
     SET status = 'completed'
     WHERE request_id = v_request_id;
 
-    -- Resolve any linked outage
-    UPDATE Outage
-    SET status = 'resolved',
-        end_time = NOW()
-    WHERE request_id = v_request_id
-      AND status = 'active';
-
     -- Log maintenance history
     INSERT INTO MaintenanceHistory (action_taken, timestamp, request_id)
     VALUES ('Incident handled by assigned emergency unit and resolved.', NOW(), v_request_id);
