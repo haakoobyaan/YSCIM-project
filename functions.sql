@@ -1,42 +1,4 @@
  
---Vika--
-CREATE OR REPLACE FUNCTION notify_users_about_outage(p_outage_id INT)
-RETURNS TABLE (
-    user_id   INT,
-    full_name TEXT,
-    email     VARCHAR(255),
-    message   TEXT
-)
-DECLARE
-    v_status VARCHAR(50);
-BEGIN
-    SELECT status INTO v_status
-    FROM Outage WHERE outage_id = p_outage_id;
-
-    IF v_status IS NULL THEN
-        RAISE EXCEPTION 'Outage % not found.', p_outage_id;
-    END IF;
-
-    RETURN QUERY
-    SELECT
-        u.user_id,
-        (u.f_name || ' ' || u.l_name)::TEXT AS full_name,
-        u.email,
-        CASE v_status
-            WHEN 'active'   THEN 'ALERT: An outage is active in your area (outage #' || p_outage_id || ').'
-            WHEN 'resolved' THEN 'INFO: Outage #' || p_outage_id || ' in your area has been resolved.'
-        END AS message
-    FROM Users u
-    JOIN LocationOutage lo ON lo.location_id = u.location_id
-    WHERE lo.outage_id = p_outage_id;
-END;
-$$ LANGUAGE plpgsql AS $$;
-
--- Usage:
--- SELECT * FROM notify_users_about_outage(3);
-
-
-
 CREATE OR REPLACE PROCEDURE generate_monthly_bills(
     p_amount   DECIMAL(10,2) DEFAULT 50.00
 )
