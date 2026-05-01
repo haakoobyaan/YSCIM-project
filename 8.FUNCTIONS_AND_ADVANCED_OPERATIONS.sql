@@ -6,7 +6,7 @@
 -- Evaluates every infrastructure unit, calculates a penalty score based 
 -- on historical incidents and current outages, and assigns a dynamic letter grade.
 
-=================================================================================================================================================================== 
+-- =================================================================================================================================================================== 
  
 CREATE OR REPLACE FUNCTION generate_infrastructure_health_report()
 RETURNS TABLE (infr_id INT, type VARCHAR, penalty_score INT, health_grade VARCHAR) 
@@ -109,7 +109,7 @@ FROM generate_infrastructure_health_report();
 --   affected district is found
 --   users in the same district are found
 --   users are notified that the outage is resolved
-=================================================================================================================================================================== 
+-- =================================================================================================================================================================== 
 
 CREATE OR REPLACE FUNCTION insert_sensor_data_with_location(p_value NUMERIC, p_sensor_id INT, p_location_id INT)
 RETURNS INT AS $$
@@ -297,7 +297,7 @@ $$ LANGUAGE plpgsql;
    -- 4. Any active Outage linked to this request is automatically 'resolved'.
    -- 5. The dispatched Emergency Unit is returned to 'available' status.
    -- 6. The final repair notes are permanently saved into MaintenanceHistory.
-============================================================================================== 
+-- ============================================================================================== 
 
 CREATE OR REPLACE FUNCTION find_closest_unit(p_incident_id INT)
 RETURNS TABLE (
@@ -534,7 +534,7 @@ COMMIT;
 -- After each index is created, the same query is tested again.
 -- The goal is to show reduced execution time and a better access path.
 
-=================================================================================================================================================================== 
+-- =================================================================================================================================================================== 
 
 DROP INDEX IF EXISTS idx_active_incidents;
 
