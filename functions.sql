@@ -98,3 +98,22 @@ $$;
 
 -- Usage:
 -- SELECT * FROM get_user_bill_summary(1);
+
+
+
+
+CREATE OR REPLACE FUNCTION mark_overdue_bills()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    -- If the bill is unpaid and the due date has already passed, force overdue
+    IF NEW.status = 'unpaid' AND NEW.due_date < CURRENT_DATE THEN
+        NEW.status := 'overdue';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_bill_overdue
+BEFORE INSERT OR UPDATE OF status, due_date ON Bill
+FOR EACH ROW
+EXECUTE FUNCTION mark_overdue_bills();
