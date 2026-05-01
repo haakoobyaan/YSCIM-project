@@ -1,6 +1,5 @@
 CREATE OR REPLACE FUNCTION map_incident_to_unit_type(p_incident_type VARCHAR)
 RETURNS VARCHAR
-LANGUAGE plpgsql
 AS $$
 BEGIN
     RETURN CASE
@@ -10,7 +9,7 @@ BEGIN
         ELSE 'police'
     END;
 END;
-$$;
+$$ LANGUAGE plpgsql;
 
 
 
@@ -21,7 +20,6 @@ RETURNS TABLE (
     assigned_type VARCHAR,
     distance_km NUMERIC
 )
-LANGUAGE plpgsql
 AS $$
 DECLARE
     v_inc_lat DECIMAL(9,6);
@@ -58,7 +56,7 @@ BEGIN
     ORDER BY distance_km ASC
     LIMIT 1;
 END;
-$$;
+$$ LANGUAGE plpgsql;
 
 
 
@@ -66,7 +64,6 @@ $$;
 --    create request -> assign closest unit -> resolve incident -> complete request
 CREATE OR REPLACE FUNCTION process_new_incident(p_incident_id INT)
 RETURNS VOID
-LANGUAGE plpgsql
 AS $$
 DECLARE
     v_unit_id INT;
@@ -151,19 +148,18 @@ BEGIN
         'Incident % assigned to unit % (%), distance % km, request % completed',
         p_incident_id, v_unit_id, v_unit_type, v_distance, v_request_id;
 END;
-$$;
+$$ LANGUAGE plpgsql;
 
 
 -- 4) Trigger function: automatically run after a new incident is inserted
 CREATE OR REPLACE FUNCTION trg_after_incident_insert()
 RETURNS trigger
-LANGUAGE plpgsql
 AS $$
 BEGIN
     PERFORM process_new_incident(NEW.incident_id);
     RETURN NEW;
 END;
-$$;
+$$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS after_incident_insert_process ON Incident;
 
