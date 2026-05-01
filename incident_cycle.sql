@@ -125,7 +125,7 @@ BEGIN
     WHERE incident_id = p_incident_id;
 
     RAISE NOTICE
-        'Incident % assigned to unit % (%), distance % km'
+        'Incident % assigned to unit % (%), distance % km',
         p_incident_id, v_unit_id, v_unit_type, v_distance;
 END;
 $$ LANGUAGE plpgsql;
