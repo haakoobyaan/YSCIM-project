@@ -275,7 +275,7 @@ $$ LANGUAGE plpgsql;
 -- <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
 
 ----------------------------------------
--- ITHE SMART CITY INCIDENT LIFECYCLE  --
+-- THE SMART CITY INCIDENT LIFECYCLE  --
 ----------------------------------------
 -- This module fully automates the lifecycle of an Incident, touching 8 different ERD entities 
 -- (Incident, Location, InfrastructureUnit, MaintenanceRequest, InfrUnit_MaintRequest_Incident, 
