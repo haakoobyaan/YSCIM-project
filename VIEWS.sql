@@ -1,4 +1,55 @@
--- 
+--User View--
+CREATE OR REPLACE VIEW citizen_view AS
+SELECT
+    -- User information
+    u.user_id,
+    u.f_name,
+    u.l_name,
+    l.district,
+
+    -- Bills
+    b.bill_id,
+    b.amount,
+    b.due_date,
+    b.status AS bill_status,
+    ut.name AS utility_type,
+
+    -- Incidents in their district
+    i.incident_id,
+    i.type AS incident_type,
+    i.status AS incident_status,
+    i.created_at,
+
+    -- Outages affecting their location
+    o.outage_id,
+    o.status AS outage_status,
+    o.start_time,
+
+    -- Their own reported incidents
+    my_i.incident_id AS my_incident_id,
+    my_i.type AS my_incident_type,
+    my_i.status AS my_incident_status
+
+FROM Users u
+LEFT JOIN Location l
+       ON u.location_id = l.location_id
+LEFT JOIN Bill b
+       ON b.user_id = u.user_id
+LEFT JOIN UtilityType ut
+       ON ut.utility_id = b.utility_id
+LEFT JOIN Incident i
+       ON i.location_id = l.location_id
+LEFT JOIN LocationOutage lo
+       ON lo.location_id = l.location_id
+LEFT JOIN Outage o
+       ON o.outage_id = lo.outage_id
+LEFT JOIN Incident my_i
+       ON my_i.reported_by = u.user_id
+
+WHERE u.user_id = 1 AND o.status = 'active' AND i.status = 'open';
+
+
+-- Stakeholder View --
 CREATE OR REPLACE VIEW Stakeholder_Infrastructure_Dashboard AS
 SELECT 
     iu.infr_id,
@@ -52,3 +103,8 @@ WHERE sd.timestamp = (
     FROM SensorData 
     WHERE sensor_id = s.sensor_id
 ) OR sd.timestamp IS NULL;
+
+
+
+
+
